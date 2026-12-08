@@ -8,11 +8,16 @@
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/typography": "^0.5.19"
   },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.6"
+    }
+  },
   "devDependencies": {
     "@maplibre/maplibre-gl-leaflet": "^0.1.4",
     "@versatiles/style": "^5.13.1",
     "leaflet": "^1.9.4",
     "maplibre-gl": "^5.24.0",
-    "tar": "^7.5.22"
+    "tar": "^8.1.5"
   }
 }
