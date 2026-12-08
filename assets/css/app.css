@@ -130,6 +130,15 @@
 }
 
 /* Component Styles */
+/* Keep button icons within the label's line box when the Google Fonts styles load. */
+.btn .material-symbols-outlined.btn-icon {
+  flex: 0 0 1em;
+  width: 1em;
+  height: 1em;
+  font-size: inherit;
+  line-height: 1;
+}
+
 @layer components {
   .site-container {
     width: 100%;

@@ -41,14 +41,6 @@ layout: default
       </p>
 
       <!-- Meeting Details -->
-      {% if section.sectionid %}
-      {% assign encoded_id = section.sectionid | url_encode %}
-      {% assign join_url = site.onboarding_url | append: encoded_id %}
-      {% else %}
-      {% assign join_url = '/contact' %}
-      {% endif %}
-      {% assign join_text = 'Join ' | append: page.title %}
-
       {% if section.time %}
       <div class="hero-detail">
         <span class="material-symbols-outlined text-secondary" aria-hidden="true">schedule</span>
@@ -57,11 +49,9 @@ layout: default
       {% endif %}
 
       <div class="hero-actions">
-        <a href="{{ join_url }}"
-          class="btn text-on-primary"
-          style="background: linear-gradient(135deg, {{ page.colour | default: '#3f5e94' }}, {{ page.colour_dark | default: '#100e4c' }});">
-          {{ join_text }} <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-        </a>
+        {% assign join_text = 'Join ' | append: page.title %}
+        {% capture join_style %}background: linear-gradient(135deg, {{ page.colour | default: '#3f5e94' }}, {{ page.colour_dark | default: '#100e4c' }});{% endcapture %}
+        {% include section-join-button.html section=section label=join_text classes="text-on-primary" style=join_style show_arrow=true %}
         <a href="#explore" class="btn btn-ghost">
           Learn More
         </a>

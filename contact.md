@@ -52,7 +52,7 @@ image: /assets/images/about/contact-us.jpg
                 {% assign option_label = section.name | append: " - " | append: section.age_range | append: " Years" %}
               {% endif %}
             <label class="form-check cursor-pointer">
-              <input type="checkbox" name="help_with" value="{{ option_label }}"{% if section.sectionid %} data-section-name="{{ section.name }}"{% endif %} class="w-5 h-5 rounded border-outline text-primary focus:ring-secondary/30">
+              <input type="checkbox" name="help_with" value="{{ option_label }}" data-section-slug="{{ section.slug | escape }}"{% if section.sectionid %} data-section-name="{{ section.name }}"{% endif %} class="w-5 h-5 rounded border-outline text-primary focus:ring-secondary/30">
               <span class="text-on-surface text-sm">{{ option_label }}</span>
             </label>
             {% endif %}
@@ -81,7 +81,8 @@ image: /assets/images/about/contact-us.jpg
                     target="_blank" rel="noopener"
                     class="extranet-btn btn hidden text-white shadow-sm items-center justify-center"
                     style="background: linear-gradient(135deg, {{ section.colour | default: '#3f5e94' }}, {{ section.colour_dark | default: section.colour | default: '#100e4c' }});">
-                    Join {{ section.name }} <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+                    Join {{ section.name }} <span class="material-symbols-outlined btn-icon" aria-hidden="true">open_in_new</span>
+                    <span class="sr-only"> (Scouts Victoria application form, opens in a new tab)</span>
                   </a>
                 {% endif %}
               {% endfor %}
@@ -119,6 +120,9 @@ image: /assets/images/about/contact-us.jpg
           document.addEventListener('DOMContentLoaded', () => {
             const form = document.getElementById('contact-form');
             const checkboxes = Array.from(form.querySelectorAll('input[name="help_with"]'));
+            const requestedSection = new URLSearchParams(window.location.search).get('section');
+            const sectionCheckbox = checkboxes.find(cb => cb.dataset.sectionSlug === requestedSection);
+            if (sectionCheckbox) sectionCheckbox.checked = true;
             
             document.getElementById('contact-submit').addEventListener('click', function(event) {
               var isChecked = checkboxes.some(cb => cb.checked);

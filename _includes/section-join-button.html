@@ -1,0 +1,16 @@
+{% if include.section.sectionid %}
+  {% assign encoded_id = include.section.sectionid | url_encode %}
+  {% assign section_join_url = site.onboarding_url | append: encoded_id %}
+{% else %}
+  {% assign encoded_slug = include.section.slug | url_encode %}
+  {% assign section_join_url = '/contact' | relative_url | append: '?section=' | append: encoded_slug %}
+{% endif %}
+<a href="{{ section_join_url | escape }}" class="btn {{ include.classes }}"{% if include.style %} style="{{ include.style }}"{% endif %}>
+  {{ include.label | escape }}
+  {% if include.section.sectionid %}
+    <span class="material-symbols-outlined btn-icon" aria-hidden="true">open_in_new</span>
+    <span class="sr-only"> (Scouts Victoria application form)</span>
+  {% elsif include.show_arrow %}
+    <span class="material-symbols-outlined btn-icon" aria-hidden="true">arrow_forward</span>
+  {% endif %}
+</a>

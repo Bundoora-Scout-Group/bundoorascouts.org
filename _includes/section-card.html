@@ -23,25 +23,13 @@
     <p class="text-on-surface-variant text-sm leading-relaxed mb-4">{{ s.description }}</p>
   </div>
 
-  <div class="mt-auto flex flex-wrap justify-end items-center gap-3">
+  <div class="mt-auto flex flex-wrap justify-end items-stretch gap-3">
     <a href="{{ s.url }}"
       class="btn text-white"
       style="background: linear-gradient(135deg, {{ s.colour }}, {{ s.colour_dark | default: s.colour }});">
       Learn more
     </a>
 
-    {% if s.sectionid %}
-    {% assign encoded_id = s.sectionid | url_encode %}
-    {% assign join_url = site.onboarding_url | append: encoded_id %}
-    {% assign join_text = 'Join Now' %}
-    {% else %}
-    {% assign join_url = '/contact' %}
-    {% assign join_text = 'Join Now' %}
-    {% endif %}
-
-    <a href="{{ join_url }}"
-      class="btn btn-secondary">
-      {{ join_text }}
-    </a>
+    {% include section-join-button.html section=s label="Join Now" classes="btn-secondary" %}
   </div>
 </div>

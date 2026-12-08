@@ -12,7 +12,13 @@
       {% else %}
       {% assign join_url = '/contact' %}
       {% endif %}
-      <a href="{{ join_url }}" class="btn btn-cta-contrast">Join Now</a>
+      <a href="{{ join_url }}" class="btn btn-cta-contrast">
+        Join Now
+        {% if site.onboarding_default %}
+          <span class="material-symbols-outlined btn-icon" aria-hidden="true">open_in_new</span>
+          <span class="sr-only"> (Scouts Victoria application form)</span>
+        {% endif %}
+      </a>
     </div>
   </div>
 </section>
