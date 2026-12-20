@@ -1,7 +1,6 @@
 # ─── GALLERY ──────────────────────────────────────────────────────────────────
 gallery:
 - youtube_id: "UQZaZszhqu4"
-  date: 2026-07-11
   title: Uluru Adventure 2026 highlights
   caption: Welcome home from Uluru
   span: wide
@@ -17,6 +16,7 @@ gallery:
   alt: Gilbert, the Uluru expedition mascot, tucked into a miniature sleeping bag with a 1st Eltham Scouts badge
   caption: Gilbert ready for the final leg home
   span: normal
+- post: /the-campfire/2026/07/welcome-home-from-uluru
 - image: "/uploads/trip/uluru-2026/20260710_4.jpg"
   alt: Open highway through red dirt and scrub on the Uluru expedition journey from Coober Pedy to Gawler
   caption: Open road towards Gawler
@@ -33,6 +33,7 @@ gallery:
   alt: Two Uluru expedition mascots wrapped in miniature sleeping bags during the cold journey home
   caption: The mascots keeping warm on the road
   span: normal
+- post: /the-campfire/2026/07/on-the-road-home-from-coober-pedy
 - image: "/uploads/trip/uluru-2026/20260709_1.jpg"
   alt: Uluru expedition convoy lined up with headlights on in foggy conditions before leaving Coober Pedy
   caption: Leaving Coober Pedy for the road home
@@ -77,6 +78,7 @@ gallery:
   alt: Wide view across Ormiston Gorge in the West MacDonnell Ranges
   caption: Ormiston Gorge
   span: wide
+- post: /the-campfire/2026/07/alice-springs-and-west-macdonnell-ranges
 - image: "/uploads/trip/uluru-2026/20260706_2.jpg"
   alt: Sunset over Alice Springs and the surrounding ranges during the Uluru expedition
   caption: Sunset in Alice Springs
@@ -113,6 +115,7 @@ gallery:
   alt: Uluru rising above grass and desert plants on a cloudy day
   caption: First look at Uluru
   span: wide
+- post: /the-campfire/2026/07/camel-ride-uluru-and-kata-tjuta
 - image: "/uploads/trip/uluru-2026/20260704_4.jpg"
   alt: Red dirt road leading towards Kings Canyon during the Uluru expedition
   caption: Road to Kings Canyon
@@ -126,7 +129,6 @@ gallery:
   caption: Creek bed at Kings Canyon
   span: wide
 - youtube_id: "OxdNTQJydgs"
-  date: 2026-07-04
   title: First helicopter ride
   caption: First helicopter ride
   span: wide
@@ -134,6 +136,7 @@ gallery:
   alt: Helicopter waiting on the helipad during the Uluru expedition
   caption: Helicopter tour
   span: wide
+- post: /the-campfire/2026/07/helicopter-tour-and-kings-canyon
 - image: "/uploads/trip/uluru-2026/20260703_2.jpg"
   alt: Desert trees and red earth beside the road on the way to Kings Canyon
   caption: Red centre road views
@@ -178,6 +181,7 @@ gallery:
   alt: Coober Pedy sign on a hillside above the town during the Uluru expedition
   caption: Coober Pedy morning
   span: wide
+- post: /the-campfire/2026/07/coober-pedy-and-prospecting
 - image: "/uploads/trip/uluru-2026/20260630_10.jpg"
   alt: Uluru expedition convoy driving at dusk under a pink sunset sky
   caption: Sunset on the road to Coober Pedy
@@ -211,7 +215,6 @@ gallery:
   caption: Waiting for a looooong freight train
   span: normal
 - youtube_id: "mxlzi4whFJU"
-  date: 2026-06-30
   title: Signing on the bus
   caption: Songs for the road
   span: tall
@@ -247,12 +250,13 @@ gallery:
   alt: Uluru expedition mascot riding in the vehicle before the Broken Hill mine tour
   caption: Above ground before the mine tour
   span: normal
+- post: /the-campfire/2026/06/broken-hill-royal-flying-doctor-service-museum
+- post: /the-campfire/2026/06/broken-hill-mine-tour
 - image: "/uploads/trip/uluru-2026/20260628_170000.jpg"
   alt: Uluru expedition convoy parked at night in Broken Hill
   caption: First night in Broken Hill
   span: wide
 - youtube_id: "bR0ADhOGhCc"
-  date: 2026-06-28
   title: Convoy on the move
   caption: Departure video
   span: wide
@@ -264,6 +268,7 @@ gallery:
   alt: Uluru expedition early morning preparations
   caption: Early start for the convoy
   span: normal
+- post: /the-campfire/2026/06/uluru-expedition-departure-day
 - image: "/uploads/trip/uluru-2026/20260627_194314.jpg"
   alt: Uluru expedition final evening preparations
   caption: Leaning tower of pizza
@@ -284,3 +289,7 @@ gallery:
   alt: Uluru expedition trip merch
   caption: The chariots are ready
   span: wide
+- post: /the-campfire/2026/06/uluru-expedition-muster-day
+- post: /the-campfire/2026/06/uluru-expedition-14-days-to-go
+- post: /the-campfire/2026/05/the-countdown-to-uluru-begins
+- post: /the-campfire/2025/08/uluru-adventure-2026

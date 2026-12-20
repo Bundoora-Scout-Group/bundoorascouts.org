@@ -1,6 +1,7 @@
 {% comment %}
 expedition-gallery.html
 Bento-grid snapshot gallery with Campfire posts and expedition media.
+Each post entry uses the post's site-relative URL. Tiles follow YAML order.
 span: large → col-span-2 row-span-2
 span: wide → col-span-2
 span: tall → row-span-2
@@ -10,6 +11,7 @@ GSAP stagger reveal on scroll.
 {% endcomment %}
 
 {% assign items = include.gallery | default: page.gallery %}
+{% assign post_items = items | where_exp: 'item', 'item.post != nil' %}
 
 <div>
   {%- comment %} Section header {%- endcomment %}
@@ -24,9 +26,9 @@ GSAP stagger reveal on scroll.
       </h2>
     </div>
     <p class="text-on-surface-variant max-w-xs text-sm leading-relaxed">
-      {% if include.posts.size > 0 and items.size > 0 %}
+      {% if post_items.size > 0 and items.size > post_items.size %}
         Campfire stories, photos and videos from throughout the adventure.
-      {% elsif include.posts.size > 0 %}
+      {% elsif post_items.size > 0 %}
         Campfire stories from throughout the adventure.
       {% else %}
         Photos and videos from our Scout Leaders and participants throughout the adventure.
@@ -39,29 +41,13 @@ GSAP stagger reveal on scroll.
     <div id="expedition-gallery-grid"
       class="grid grid-cols-2 md:grid-cols-4 auto-rows-[200px] md:auto-rows-[220px] gap-3">
 
-      {%- comment -%}
-      Media is listed newest first in the gallery data. Use an explicit date or
-      the YYYYMMDD prefix of trip photo filenames. Place stories after media
-      from the same day, keeping the order of existing media tiles.
-      {%- endcomment -%}
-      {% assign posts_rendered = 0 %}
       {% for item in items %}
-      {% assign media_day = item.date | date: '%Y%m%d' | plus: 0 %}
-      {% if item.date == nil and item.image %}
-        {% assign photo_prefix = item.image | split: '/' | last | split: '_' | first %}
-        {% assign photo_day = photo_prefix | plus: 0 %}
-        {% assign photo_day_text = photo_day | append: '' %}
-        {% if photo_prefix.size == 8 and photo_prefix == photo_day_text %}
-          {% assign media_day = photo_day %}
-        {% endif %}
-      {% endif %}
-      {% if media_day > 0 %}
-        {% for campfire_post in include.posts offset:posts_rendered %}
-          {% assign post_day = campfire_post.date | date: '%Y%m%d' | plus: 0 %}
-          {% if post_day <= media_day %}{% break %}{% endif %}
+      {% if item.post %}
+        {% assign campfire_post = site.posts | where: 'url', item.post | first %}
+        {% if campfire_post %}
           {% include expedition-post-tile.html post=campfire_post %}
-          {% assign posts_rendered = posts_rendered | plus: 1 %}
-        {% endfor %}
+        {% endif %}
+        {% continue %}
       {% endif %}
 
       {%- assign col_span = "" -%}
@@ -102,12 +88,9 @@ GSAP stagger reveal on scroll.
       </div>
       {% endfor %}
 
-      {% for campfire_post in include.posts offset:posts_rendered %}
-        {% include expedition-post-tile.html post=campfire_post %}
-      {% endfor %}
     </div>
 
-    {% if items.size > 0 %}
+    {% if items.size > post_items.size %}
     <!-- Not Started Overlay -->
     <div id="gallery-not-started" class="absolute inset-0 z-[500] bg-black/40 backdrop-blur-sm flex items-center justify-center text-white transition-opacity duration-500 hidden">
         <div class="text-center p-8 bg-primary/90 rounded-[2.5rem] border border-white/20 shadow-2xl max-w-xs mx-4">

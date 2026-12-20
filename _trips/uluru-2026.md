@@ -14,7 +14,6 @@ test_date: #"2026-06-27T00:00:00+10:00"
 test_mode: false
 data_mode: full
 data_location: uluru-2026
-campfire_tag: Uluru 2026
 data_itinerary: itinerary
 data_gallery: gallery
 data_route: route
