@@ -1,0 +1,17 @@
+{% assign post = include.post %}
+<a href="{{ post.url | relative_url }}"
+  class="group relative col-span-2 sm:col-span-1 flex flex-col justify-end overflow-hidden rounded-2xl bg-primary text-white focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white">
+  {% if post.image %}
+  <img src="{{ post.image | relative_url }}" alt="" loading="lazy" decoding="async"
+    class="absolute inset-0 w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-110" />
+  <div class="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-black/15" aria-hidden="true"></div>
+  {% endif %}
+  <div class="relative p-4">
+    <span class="flex items-center gap-1 text-xs font-bold">
+      <span class="material-symbols-outlined text-base" aria-hidden="true">local_fire_department</span>
+      The Campfire
+    </span>
+    <h3 class="mt-1 text-base font-bold leading-tight group-hover:underline group-focus-visible:underline">{{ post.title | escape }}</h3>
+    <time class="mt-1 block text-xs" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %b %Y' }}</time>
+  </div>
+</a>

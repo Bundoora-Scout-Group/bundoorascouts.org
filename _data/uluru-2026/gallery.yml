@@ -1,6 +1,7 @@
 # ─── GALLERY ──────────────────────────────────────────────────────────────────
 gallery:
 - youtube_id: "UQZaZszhqu4"
+  date: 2026-07-11
   title: Uluru Adventure 2026 highlights
   caption: Welcome home from Uluru
   span: wide
@@ -125,6 +126,7 @@ gallery:
   caption: Creek bed at Kings Canyon
   span: wide
 - youtube_id: "OxdNTQJydgs"
+  date: 2026-07-04
   title: First helicopter ride
   caption: First helicopter ride
   span: wide
@@ -209,6 +211,7 @@ gallery:
   caption: Waiting for a looooong freight train
   span: normal
 - youtube_id: "mxlzi4whFJU"
+  date: 2026-06-30
   title: Signing on the bus
   caption: Songs for the road
   span: tall
@@ -249,6 +252,7 @@ gallery:
   caption: First night in Broken Hill
   span: wide
 - youtube_id: "bR0ADhOGhCc"
+  date: 2026-06-28
   title: Convoy on the move
   caption: Departure video
   span: wide

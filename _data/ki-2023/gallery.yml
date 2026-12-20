@@ -1,1 +1,26 @@
-gallery: []
+gallery:
+- youtube_id: "H7HW31io0N0"
+  date: 2023-09-28
+  title: Kangaroo Island Adventure Highlights
+  caption: Highlights from the Kangaroo Island adventure
+  span: wide
+- image: "/uploads/2023-09-25-venturers-deliver-pouches-to-kangala-rescue/rescue-1.jpg"
+  date: 2023-09-25
+  alt: Venturer Scouts and a wildlife carer beside stacks of handmade pouches at Kangala Wildlife Rescue
+  caption: Delivering handmade pouches to Kangala Wildlife Rescue
+  span: large
+- image: "/uploads/2023-09-25-venturers-deliver-pouches-to-kangala-rescue/rescue-2.jpg"
+  date: 2023-09-25
+  alt: Three Venturer Scouts holding joeys wrapped in blankets at Kangala Wildlife Rescue
+  caption: Meeting the joeys at Kangala Wildlife Rescue
+  span: large
+- youtube_id: "RI3ae22O0T0"
+  date: 2023-09-21
+  title: Highlights from the First Few Days
+  caption: Highlights from the first few days on Kangaroo Island
+  span: wide
+- youtube_id: "k4Cnfs8G4J0"
+  date: 2023-09-18
+  title: Day 1 Departure
+  caption: Departing for Kangaroo Island
+  span: tall

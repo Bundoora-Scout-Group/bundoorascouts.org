@@ -93,10 +93,13 @@ Script type="application/json" is never executed by browsers — safe XSS bounda
 
   {%- comment -%} ─── GALLERY ────────────────────────────────────────────────── {%- endcomment -%}
   {% assign gallery_items = site.data[page.data_location][page.data_gallery].gallery | default: page.gallery %}
-  {% if gallery_items and gallery_items.size > 0 %}
+  {% if page.campfire_tag %}
+    {% assign campfire_posts = site.tags[page.campfire_tag] %}
+  {% endif %}
+  {% if gallery_items.size > 0 or campfire_posts.size > 0 %}
   <section class="py-2 bg-surface not-prose">
     <div class="max-w-7xl mx-auto px-6 md:px-12">
-      {% include expedition-gallery.html gallery=gallery_items %}
+      {% include expedition-gallery.html gallery=gallery_items posts=campfire_posts %}
     </div>
   </section>
   {% endif %}
