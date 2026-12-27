@@ -288,9 +288,13 @@
     color: var(--color-secondary);
   }
 
+  html:has(#mobile-menu-drawer[open]) {
+    overflow: hidden;
+  }
+
   .eyebrow--section {
     background: var(--eyebrow-background, var(--color-secondary));
-    color: var(--color-on-primary);
+    color: var(--eyebrow-text, var(--color-on-primary));
     box-shadow: 0 8px 20px rgba(16, 14, 76, 0.12);
   }
 

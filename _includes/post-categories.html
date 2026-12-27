@@ -29,7 +29,7 @@
   {% endif %}
   {% endif %}
 
-  <a href="/the-campfire/section/{{ category | slugify }}"
+  <a href="/the-campfire/section/{{ category | slugify }}/"
     class="px-4 py-1.5 rounded-full text-xs font-bold hover:opacity-90 transition-all flex items-center gap-2 {{ text_class }} {% if use_tailwind %}{{ bg_class }}{% endif %}"
     {% unless use_tailwind %}style="background-color: {{ bg_color }};" {% endunless %}>
     {% if logo %}

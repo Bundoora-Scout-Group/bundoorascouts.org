@@ -18,7 +18,7 @@ layout: default
 {% assign show_profile_card = false %}
 {% endif %}
 {% endif %}
-<main>
+<div>
   <header class="hero-shell bg-primary-container">
     <div class="hero-media">
       {% if page.image %}
@@ -37,7 +37,7 @@ layout: default
         <div
           class="eyebrow eyebrow--brand">
           {% if page.categories %}
-          <a href="/the-campfire/section/{{ page.categories | first | slugify }}"
+          <a href="/the-campfire/section/{{ page.categories | first | slugify }}/"
             class="hover:text-tertiary transition-colors">{{ page.categories | first }}</a>
           {% else %}
           The Campfire
@@ -133,7 +133,7 @@ layout: default
 
     {% include post-nav.html %}
   </div>
-</main>
+</div>
 
 <style>
   .drop-cap::first-letter {

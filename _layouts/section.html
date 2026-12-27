@@ -27,7 +27,7 @@ layout: default
           class="hero-logo" />
       </div>
       {% endif %}
-      <span class="eyebrow eyebrow--section" style="--eyebrow-background: {{ page.colour | default: '#3f5e94' }};">
+      <span class="eyebrow eyebrow--section" style="--eyebrow-background: {{ section.colour }}; --eyebrow-text: {{ section.accent_text | default: '#ffffff' }};">
         Ages {{ section.age_range | default: page.age_range }}
       </span>
       <h1 class="hero-title">
@@ -49,9 +49,7 @@ layout: default
       {% endif %}
 
       <div class="hero-actions">
-        {% assign join_text = 'Join ' | append: page.title %}
-        {% capture join_style %}background: linear-gradient(135deg, {{ page.colour | default: '#3f5e94' }}, {{ page.colour_dark | default: '#100e4c' }});{% endcapture %}
-        {% include section-join-button.html section=section label=join_text classes="text-on-primary" style=join_style show_arrow=true %}
+        {% include section-join-button.html section=section classes="btn-primary" show_arrow=true %}
         <a href="#explore" class="btn btn-ghost">
           Learn More
         </a>

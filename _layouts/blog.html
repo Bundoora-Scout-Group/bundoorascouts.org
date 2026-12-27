@@ -4,7 +4,7 @@ layout: default
 <header class="hero-shell bg-primary-container">
   <div class="hero-media">
     {% if page.image %}
-    <img src="{{ page.image }}" alt="Campfire background" width="1600" height="900" loading="eager" fetchpriority="high"
+    <img src="{{ page.image }}" alt="" width="1600" height="900" loading="eager" fetchpriority="high"
       class="hero-media-image hero-media-image--medium" />
     {% else %}
     <div class="hero-fallback"
@@ -19,26 +19,31 @@ layout: default
       <span class="eyebrow eyebrow--brand">
         The Campfire
       </span>
-      <h1 class="hero-title">
-        Gather 'Round the <span class="hero-title-accent">Campfire</span>
+      <h1 class="hero-title [overflow-wrap:anywhere]">
+        {% if page.archive_heading %}
+          {{ page.archive_heading | escape }}
+        {% else %}
+          Gather 'Round the <span class="hero-title-accent">Campfire</span>
+        {% endif %}
       </h1>
       <p class="hero-description">
-        {% if page.autopage %}
-        Exploring stories tagged with <span class="text-secondary font-bold">#{{ page.autopage.display_name }}</span>.
+        {% if page.archive_heading %}
+          {{ page.description | escape }}
         {% else %}
-        Stories of adventure, community updates, and trail guides from the Bundoora Scouts family. Pull up a log and
-        stay a while.
+          Stories of adventure, community updates and trail guides from Bundoora Scout Group.
+          {% if paginator.page > 1 %}Page {{ paginator.page }} of {{ paginator.total_pages }}.{% endif %}
         {% endif %}
       </p>
 
       <div class="hero-actions">
-        <a href="/the-campfire"
-          class="btn btn-pill {% if page.url == '/the-campfire' %}bg-secondary text-on-primary{% else %}bg-surface-container-highest/20 backdrop-blur-sm text-on-primary border border-white/10{% endif %}">All
+        <a href="/the-campfire/"
+          class="btn btn-pill {% if page.archive_heading == nil %}bg-secondary text-on-primary{% else %}bg-surface-container-highest/20 backdrop-blur-sm text-on-primary border border-white/10{% endif %}">All
           Stories</a>
         {% assign categories = site.posts | map: 'categories' | flatten | uniq %}
         {% for category in categories %}
-        <a href="/the-campfire/section/{{ category | slugify }}"
-          class="btn btn-pill bg-surface-container-highest/20 backdrop-blur-sm text-on-primary border border-white/10 hover:bg-secondary">
+        <a href="/the-campfire/section/{{ category | slugify }}/"
+          {% if page.archive_heading == category %}aria-current="true"{% endif %}
+          class="btn btn-pill {% if page.archive_heading == category %}bg-secondary{% else %}bg-surface-container-highest/20 backdrop-blur-sm border border-white/10 hover:bg-secondary{% endif %} text-on-primary">
           {{ category }}
         </a>
         {% endfor %}
@@ -47,7 +52,7 @@ layout: default
   </div>
 </header>
 
-<main class="site-container page-shell">
+<div class="site-container page-shell">
 
   <div class="w-full">
     {{ content }}
@@ -63,7 +68,7 @@ layout: default
     {% endif %}
 
     <!-- Remaining Posts Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div id="story-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       {% if paginator.page == 1 or paginator.page == nil %}
       {% assign offset_val = 1 %}
       {% else %}
@@ -83,83 +88,21 @@ layout: default
     </div>
     {% endif %}
 
-    <!-- Pagination / Load More -->
     {% if paginator.total_pages > 1 %}
-    <div id="pagination-container" class="mt-16 flex justify-center">
-      {% if paginator.next_page %}
-      <button id="load-more-btn" data-next-page="{{ paginator.next_page_path }}"
-        class="btn btn-primary group relative overflow-hidden px-8 sm:px-12">
-        <span class="relative z-10">Load More Stories</span>
-        <span
-          class="material-symbols-outlined relative z-10 group-hover:translate-y-1 transition-transform" aria-hidden="true">expand_more</span>
-        <div
-          class="absolute inset-0 bg-secondary translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-        </div>
-      </button>
+    <nav aria-label="Story pages" class="mt-16 flex flex-wrap items-center justify-center gap-4">
+      {% if paginator.previous_page %}
+      <a rel="prev" href="{{ paginator.previous_page_path | relative_url }}" class="btn btn-secondary">Newer stories</a>
       {% endif %}
-    </div>
-
-    <script>
-      (function () {
-        const btn = document.getElementById('load-more-btn');
-        const grid = document.querySelector('.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3');
-        if (!btn || !grid) return;
-
-        btn.addEventListener('click', async () => {
-          const nextPageUrl = btn.getAttribute('data-next-page');
-          if (!nextPageUrl) return;
-
-          // Loading state
-          btn.disabled = true;
-          const originalText = btn.innerHTML;
-          btn.innerHTML = '<span class="animate-spin material-symbols-outlined" aria-hidden="true">sync</span> Loading...';
-
-          try {
-            const response = await fetch(nextPageUrl);
-            const html = await response.text();
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(html, 'text/html');
-
-            // 1. Get all new post cards from the grid (skipping the first one if it's a featured post on page 1, 
-            // but usually on page 2+ all posts are in the grid)
-            const newCards = doc.querySelectorAll('[data-gsap="reveal"]');
-
-            // Filter out the featured post if it's accidentally grabbed (optional)
-            const filteredCards = Array.from(newCards).filter(card => !card.closest('.mb-16'));
-
-            // 2. Append them to our grid
-            filteredCards.forEach((card, index) => {
-              // Ensure we don't duplicate the featured post from the new page if it's there
-              // In our layout, page 2+ usually doesn't have a featured post block
-              grid.appendChild(card);
-
-              // 3. Trigger GSAP Reveal
-              gsap.fromTo(card,
-                { opacity: 0, y: 30 },
-                { opacity: 1, y: 0, duration: 0.8, delay: index * 0.1, ease: "power3.out" }
-              );
-            });
-
-            // 4. Update the button for the NEXT page
-            const nextBtnOnNewPage = doc.getElementById('load-more-btn');
-            if (nextBtnOnNewPage) {
-              const nextNextPage = nextBtnOnNewPage.getAttribute('data-next-page');
-              btn.setAttribute('data-next-page', nextNextPage);
-              btn.innerHTML = originalText;
-              btn.disabled = false;
-            } else {
-              // No more pages!
-              btn.parentElement.innerHTML = '<p class="text-on-surface-variant font-bold opacity-40 uppercase tracking-widest text-sm">You\'ve reached the end of the trail</p>';
-            }
-
-          } catch (error) {
-            console.error('Error loading more posts:', error);
-            btn.innerHTML = 'Error. Try again?';
-            btn.disabled = false;
-          }
-        });
-      })();
-    </script>
+      {% if paginator.next_page %}
+      <a id="load-more-btn" rel="next" href="{{ paginator.next_page_path | relative_url }}"
+         class="btn btn-primary" aria-controls="story-grid">
+        Load More Stories
+        <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+      </a>
+      <span id="story-status" role="status" class="text-sm text-on-surface-variant"></span>
+      <script defer src="/assets/js/campfire.js"></script>
+      {% endif %}
+    </nav>
     {% endif %}
   </div>
-</main>
+</div>

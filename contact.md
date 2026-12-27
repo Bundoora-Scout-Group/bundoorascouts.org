@@ -69,8 +69,8 @@ image: /assets/images/about/contact-us.jpg
 
         <div id="extranet-suggestion" class="hidden">
           <div class="surface-card-muted p-6">
-            <h4 class="font-headline font-bold text-primary text-lg mb-1">Ready to start the adventure?</h4>
-            <p class="text-on-surface-variant text-sm mb-4">If you're looking to join, you can register your interest directly on the Scouts Victoria extranet. You can still send us a message if you just have a question!</p>
+            <h4 class="font-headline font-bold text-primary text-lg mb-1">Register for a trial</h4>
+            <p class="text-on-surface-variant text-sm mb-4">Choose a section below to register with Scouts Victoria. If you have a question first, send us a message using this form.</p>
             <div id="extranet-buttons" class="flex flex-wrap gap-3">
               {% for section in site.data.sections %}
                 {% if section.sectionid %}
@@ -79,10 +79,9 @@ image: /assets/images/about/contact-us.jpg
                   <a href="{{ join_url }}"
                     data-section-name="{{ section.name }}"
                     target="_blank" rel="noopener"
-                    class="extranet-btn btn hidden text-white shadow-sm items-center justify-center"
-                    style="background: linear-gradient(135deg, {{ section.colour | default: '#3f5e94' }}, {{ section.colour_dark | default: section.colour | default: '#100e4c' }});">
-                    Join {{ section.name }} <span class="material-symbols-outlined btn-icon" aria-hidden="true">open_in_new</span>
-                    <span class="sr-only"> (Scouts Victoria application form, opens in a new tab)</span>
+                    class="extranet-btn btn btn-primary hidden">
+                    {{ section.shortname }} trial <span class="material-symbols-outlined btn-icon" aria-hidden="true">open_in_new</span>
+                    <span class="sr-only"> (Scouts Victoria trial registration, opens in a new tab)</span>
                   </a>
                 {% endif %}
               {% endfor %}

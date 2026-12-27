@@ -6,19 +6,7 @@
     <p class="text-lg text-primary-fixed-dim/90 mb-10 max-w-2xl mx-auto">Adventure, friendship and new skills are just a
       click away. We welcome new members in all sections from ages 5 to 25.</p>
     <div class="flex flex-wrap justify-center gap-6">
-      {% if site.onboarding_default %}
-      {% assign encoded_id = site.onboarding_default | url_encode %}
-      {% assign join_url = site.onboarding_url | append: encoded_id %}
-      {% else %}
-      {% assign join_url = '/contact' %}
-      {% endif %}
-      <a href="{{ join_url }}" class="btn btn-cta-contrast">
-        Join Now
-        {% if site.onboarding_default %}
-          <span class="material-symbols-outlined btn-icon" aria-hidden="true">open_in_new</span>
-          <span class="sr-only"> (Scouts Victoria application form)</span>
-        {% endif %}
-      </a>
+      <a href="/contact" class="btn btn-cta-contrast">Ask about joining</a>
     </div>
   </div>
 </section>
@@ -34,7 +22,8 @@
   </div>
 
   <script>
-    window.addEventListener('load', async function () {
+    async function showFooterMap() {
+      if (typeof loadFooterMapAssets === 'function') await loadFooterMapAssets();
       if (typeof L === 'undefined' || typeof window.BundooraMaps === 'undefined') return;
 
       const map = L.map('footer-map', {
@@ -69,6 +58,19 @@
       L.control.zoom({
         position: 'topright'
       }).addTo(map);
+    }
+
+    window.addEventListener('load', () => {
+      function initialise() {
+        showFooterMap().catch(() => console.warn('Footer map unavailable. Use the directions link.'));
+      }
+      if (!('IntersectionObserver' in window)) return initialise();
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        initialise();
+      }, { rootMargin: '400px 0px' });
+      observer.observe(document.getElementById('footer-map'));
     });
   </script>
 </section>

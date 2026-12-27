@@ -1,7 +1,7 @@
 ---
 name: Glenn
 role: Scout Leader
-description: "Meet Glenn, a Scout Leader with Bundoora Scout Group supporting the 11 to 15 year old Scout section."
+description: "Meet Glenn, a Scout Leader with Bundoora Scout Group supporting the 11 to 14 year old Scout section."
 alias: Varmint
 section: scouts
 ---

@@ -16,7 +16,7 @@
   {% endif %}
 
   <div>
-    <span class="eyebrow mb-6 text-white" style="background-color: {{ s.colour }};">
+    <span class="eyebrow eyebrow--section mb-6" style="--eyebrow-background: {{ s.colour }}; --eyebrow-text: {{ s.accent_text | default: '#ffffff' }};">
       Ages {{ s.age_range }}
     </span>
     <h3 class="text-2xl font-headline font-bold text-primary mb-2">{{ s.name }}</h3>
@@ -25,11 +25,10 @@
 
   <div class="mt-auto flex flex-wrap justify-end items-stretch gap-3">
     <a href="{{ s.url }}"
-      class="btn text-white"
-      style="background: linear-gradient(135deg, {{ s.colour }}, {{ s.colour_dark | default: s.colour }});">
+      class="btn btn-primary">
       Learn more
     </a>
 
-    {% include section-join-button.html section=s label="Join Now" classes="btn-secondary" %}
+    {% include section-join-button.html section=s classes="btn-secondary" %}
   </div>
 </div>

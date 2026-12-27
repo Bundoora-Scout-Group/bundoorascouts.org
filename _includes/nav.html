@@ -42,7 +42,7 @@
                 <a href="/sections/{{ s.slug }}"
                   class="block px-4 py-2.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors {% if page.url contains s.slug %}text-primary bg-surface-container-low{% endif %} flex items-center justify-between group/item">
                   <span>{{ s.name }}</span>
-                  <span class="text-xs opacity-0 group-hover/item:opacity-40 transition-opacity">{{ s.age_range }}</span>
+                  <span class="text-xs">{{ s.age_range }}</span>
                 </a>
                 {% endfor %}
               {% endif %}
@@ -70,14 +70,14 @@
 
       <div class="hidden lg:block">
         <a href="/contact" class="btn btn-primary whitespace-nowrap">
-          Join the Adventure
+          Ask about joining
         </a>
       </div>
 
       <!-- Mobile Hamburger -->
       <div class="lg:hidden">
         <button id="mobile-menu-toggle" class="text-on-surface-variant hover:text-primary p-2"
-          aria-label="Open navigation menu">
+          aria-controls="mobile-menu-drawer" aria-expanded="false" aria-haspopup="dialog" aria-label="Open navigation menu">
           <span class="material-symbols-outlined" aria-hidden="true">menu</span>
         </button>
       </div>
@@ -87,7 +87,7 @@
 </nav>
 
 <!-- Mobile slide-in drawer -->
-<div id="mobile-menu-drawer" class="hidden fixed inset-0 z-[1100] lg:hidden" role="dialog" aria-modal="true"
+<dialog id="mobile-menu-drawer" class="fixed inset-0 m-0 h-dvh w-full max-h-none max-w-none bg-transparent p-0"
   aria-label="Mobile navigation">
   <!-- Backdrop -->
   <div id="mobile-menu-backdrop" class="absolute inset-0 bg-primary/40 backdrop-blur-sm"></div>
@@ -98,7 +98,7 @@
       <a href="/" class="text-primary hover:text-secondary transition-colors" aria-label="Home" title="Home">
         <span class="material-symbols-outlined" aria-hidden="true">home</span>
       </a>
-      <button id="mobile-menu-close" class="text-on-surface-variant p-1" aria-label="Close navigation menu">
+      <button id="mobile-menu-close" autofocus class="text-on-surface-variant p-1" aria-label="Close navigation menu">
         <span class="material-symbols-outlined" aria-hidden="true">close</span>
       </button>
     </div>
@@ -129,7 +129,7 @@
                 <a href="/sections/{{ s.slug }}"
                   class="px-4 py-2.5 rounded-lg text-sm font-medium {% if page.url contains s.slug %}text-primary bg-primary/5{% else %}text-on-surface-variant hover:bg-surface-container-low{% endif %} flex items-center justify-between">
                   <span>{{ s.name }}</span>
-                  <span class="text-[10px] opacity-40 uppercase tracking-tighter">{{ s.age_range }}</span>
+                  <span class="text-xs">{{ s.age_range }}</span>
                 </a>
                 {% endfor %}
               {% endif %}
@@ -146,21 +146,13 @@
     </nav>
     <!-- CTA -->
     <div class="px-6 pb-8">
-      {% if site.onboarding_default %}
-      {% assign encoded_id = site.onboarding_default | url_encode %}
-      {% assign join_url = site.onboarding_url | append: encoded_id %}
-      {% else %}
-      {% assign join_url = '/contact' %}
-      {% endif %}
-      <a href="{{ join_url }}" class="btn btn-primary w-full">
-        Join the Adventure
-      </a>
+      <a href="/contact" class="btn btn-primary w-full">Ask about joining</a>
     </div>
   </div>
-</div>
+</dialog>
 
 <script>
-  window.addEventListener('load', () => {
+  document.addEventListener('DOMContentLoaded', () => {
     // Ensure GSAP is loaded
     if (typeof gsap !== 'undefined') {
       const navInner = document.getElementById('nav-inner');
@@ -202,11 +194,19 @@
     const drawer = document.getElementById('mobile-menu-drawer');
     const close = document.getElementById('mobile-menu-close');
     const backdrop = document.getElementById('mobile-menu-backdrop');
-    function open() { drawer.classList.remove('hidden'); }
-    function shut() { drawer.classList.add('hidden'); }
-    if (toggle) toggle.addEventListener('click', open);
-    if (close) close.addEventListener('click', shut);
-    if (backdrop) backdrop.addEventListener('click', shut);
+    toggle.addEventListener('click', () => {
+      drawer.showModal();
+      toggle.setAttribute('aria-expanded', 'true');
+    });
+    close.addEventListener('click', () => drawer.close());
+    backdrop.addEventListener('click', () => drawer.close());
+    drawer.addEventListener('close', () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      if (toggle.getClientRects().length) toggle.focus({ preventScroll: true });
+    });
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', event => {
+      if (event.matches && drawer.open) drawer.close();
+    });
 
     // Accordion Animation (GSAP)
     if (typeof gsap !== 'undefined') {
@@ -241,22 +241,30 @@
 
     // Submenu Toggle for Touch/Click
     const navDropdowns = document.querySelectorAll('.nav-dropdown-group');
+    function setDropdown(group, open) {
+      group.classList.toggle('is-open', open);
+      group.querySelector('button').setAttribute('aria-expanded', String(open));
+    }
     navDropdowns.forEach(group => {
       const button = group.querySelector('button');
-      button.addEventListener('click', (e) => {
+      setDropdown(group, false);
+      button.addEventListener('click', e => {
         e.stopPropagation();
-        const isOpen = group.classList.contains('is-open');
-        // Close others
-        navDropdowns.forEach(other => {
-          if (other !== group) other.classList.remove('is-open');
-        });
-        group.classList.toggle('is-open');
+        const open = !group.classList.contains('is-open');
+        navDropdowns.forEach(other => setDropdown(other, other === group && open));
+      });
+      group.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          setDropdown(group, false);
+          button.focus();
+        }
+      });
+      group.addEventListener('focusout', e => {
+        if (!group.contains(e.relatedTarget)) setDropdown(group, false);
       });
     });
-
-    // Close dropdowns on click outside
     document.addEventListener('click', () => {
-      navDropdowns.forEach(group => group.classList.remove('is-open'));
+      navDropdowns.forEach(group => setDropdown(group, false));
     });
   });
 </script>

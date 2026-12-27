@@ -46,11 +46,11 @@ layout: default
         </p>
 
         <div class="hero-actions">
-          <a href="/the-campfire" class="btn btn-pill bg-surface-container-highest/20 backdrop-blur-sm text-on-primary border border-white/10 hover:bg-secondary">All
+          <a href="/the-campfire/" class="btn btn-pill bg-surface-container-highest/20 backdrop-blur-sm text-on-primary border border-white/10 hover:bg-secondary">All
             Stories</a>
           {% assign categories = site.posts | map: 'categories' | flatten | uniq %}
           {% for category in categories %}
-          <a href="/the-campfire/section/{{ category | slugify }}"
+          <a href="/the-campfire/section/{{ category | slugify }}/"
             class="btn btn-pill bg-surface-container-highest/20 backdrop-blur-sm text-on-primary border border-white/10 hover:bg-secondary">
             {{ category }}
           </a>
@@ -70,7 +70,7 @@ layout: default
   </div>
 </header>
 
-<main class="site-container page-shell">
+<div class="site-container page-shell">
 
   <div class="w-full">
     <section class="mb-16" aria-labelledby="about-{{ page.slug }}">
@@ -131,4 +131,4 @@ layout: default
     </section>
 
   </div>
-</main>
+</div>

@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self' https://formspree.io" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ page.title | strip_html | strip_newlines }} – {{ site.title | strip_html | strip_newlines }}</title>
+  <title>{{ page.title | strip_html | strip_newlines | escape_once }} – {{ site.title | strip_html | strip_newlines }}</title>
 
   {% seo title=false generator=false %}
 
@@ -35,30 +35,28 @@
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names={{ sorted_icons | join: ',' }}&display=block"
     rel="stylesheet" />
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
     integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
     crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
     integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
     crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollToPlugin.min.js"
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollToPlugin.min.js"
     integrity="sha512-kz526itdNcpyMs18TLPOhsnIeOIO1JywWKbbF77zR+ZKpZ4gwubXhwaURHpt5Se9AAqSK2j8ID0LnfXsB2Jkjg=="
     crossorigin="anonymous"></script>
 
   <!-- Tailwind CSS -->
   <link href="/assets/css/app.css" rel="stylesheet">
 
-  <!-- Self-hosted map renderer CSS -->
-  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css" />
-  <link rel="stylesheet" href="/assets/vendor/maplibre/maplibre-gl.css" />
 </head>
 
 <body
   class="bg-surface text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container min-h-screen flex flex-col">
 
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[1200] focus:bg-white focus:p-4 focus:text-primary">Skip to content</a>
   {% include nav.html %}
 
-  <main class="flex-grow">
+  <main id="main-content" tabindex="-1" class="flex-grow scroll-mt-28">
     {{ content }}
   </main>
 
@@ -71,25 +69,26 @@
 
   <script>
     window.addEventListener('load', () => {
-      // Initialize GSAP Plugins
-      gsap.registerPlugin(ScrollTrigger);
+      if (window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        // Initialize GSAP Plugins
+        gsap.registerPlugin(ScrollTrigger);
 
-      // Global reveal animation for elements with [data-gsap="reveal"]
-      document.querySelectorAll('[data-gsap="reveal"]').forEach((el) => {
-        gsap.from(el, {
-          scrollTrigger: {
-            trigger: el,
-            start: "top 85%",
-            toggleActions: "play none none none"
-          },
-          y: 30,
-          opacity: 0,
-          duration: 1,
-          ease: "power3.out",
-          delay: el.dataset.delay || 0
+        // Global reveal animation for elements with [data-gsap="reveal"]
+        document.querySelectorAll('[data-gsap="reveal"]').forEach((el) => {
+          gsap.from(el, {
+            scrollTrigger: {
+              trigger: el,
+              start: "top 85%",
+              toggleActions: "play none none none"
+            },
+            y: 30,
+            opacity: 0,
+            duration: 1,
+            ease: "power3.out",
+            delay: el.dataset.delay || 0
+          });
         });
-      });
-
+      }
 
       // Markdown Alert Transformation
       const alertConfigs = {
@@ -123,7 +122,7 @@
       });
 
       // Refresh ScrollTrigger to catch any layout shifts from images
-      ScrollTrigger.refresh();
+      window.ScrollTrigger?.refresh();
     });
   </script>
 
@@ -131,10 +130,6 @@
   <script type="module" src="/assets/js/uniform-badge-viewer.js"></script>
   {% endif %}
 
-  <!-- Self-hosted Leaflet + MapLibre renderer. Map data comes from OpenStreetMap. -->
-  <script src="/assets/vendor/leaflet/leaflet.js"></script>
-  <script src="/assets/vendor/maplibre/maplibre-gl.js"></script>
-  <script src="/assets/vendor/maplibre/leaflet-maplibre-gl.js"></script>
   <script>
     window.BundooraMapConfig = Object.freeze({
       vectorStyleUrl: {{ site.data.map.vector_style | jsonify }},
@@ -144,7 +139,34 @@
       attribution: {{ site.data.map.attribution | jsonify }}
     });
   </script>
-  <script src="/assets/js/map-base-layer.js"></script>
+  {% assign map_styles = "/assets/vendor/leaflet/leaflet.css,/assets/vendor/maplibre/maplibre-gl.css" | split: "," %}
+  {% assign map_scripts = "/assets/vendor/leaflet/leaflet.js,/assets/vendor/maplibre/maplibre-gl.js,/assets/vendor/maplibre/leaflet-maplibre-gl.js,/assets/js/map-base-layer.js" | split: "," %}
+  {% if page.layout == "expedition" %}
+    {% for href in map_styles %}<link rel="stylesheet" href="{{ href }}">{% endfor %}
+    {% for src in map_scripts %}<script src="{{ src }}"></script>{% endfor %}
+  {% else %}
+    <script>
+      async function loadFooterMapAssets() {
+        const styles = {{ map_styles | jsonify }}.map(href => {
+          const link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = href;
+          return link;
+        });
+        const scripts = {{ map_scripts | jsonify }}.map(src => {
+          const script = document.createElement('script');
+          script.async = false; // Fetch in parallel, execute in dependency order.
+          script.src = src;
+          return script;
+        });
+        await Promise.all([...styles, ...scripts].map(asset => new Promise((resolve, reject) => {
+          asset.onload = resolve;
+          asset.onerror = reject;
+          document.head.append(asset);
+        })));
+      }
+    </script>
+  {% endif %}
 </body>
 
 </html>

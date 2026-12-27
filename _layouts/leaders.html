@@ -50,7 +50,7 @@ layout: default
 </div>
 {% endif %}
 
-<main class="site-container space-y-8 py-8">
+<div class="site-container space-y-8 py-8">
   {% assign leader_sections = site.data.sections | where: "show_on_leaders", true %}
 
   {% for section in leader_sections %}
@@ -81,4 +81,4 @@ layout: default
     </section>
     {% endif %}
   {% endfor %}
-</main>
+</div>

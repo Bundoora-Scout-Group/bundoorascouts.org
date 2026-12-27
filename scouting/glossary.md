@@ -11,17 +11,17 @@ image: /assets/images/scouting/scout-glossary.jpg
 
 {% include scouting-photo.html src="/assets/images/scouting/campfire-community.jpg" alt="Scouts gathered around a campfire at night" caption="Every activity has its own traditions, teams and Scout talk." position="center 58%" %}
 
-*   **Joey Scouts (5-8)**: Meet weekly as a Unit; attend Kangaree. Peak award: Joey Scout Challenge Award.
-*   **Cub Scouts (8-11)**: Meet as a Unit in Patrols; attend Cuboree. Peak award: Grey Wolf Award.
-*   **Scouts (11-15)**: Meet as a Unit in Patrols; attend Jamboree. Peak award: Australian Scout Award.
-*   **Venturer Scouts (14-18)**: Self-managed Units; attend Ventures and Moots. Peak award: King’s Scout Award.
-*   **Rover Scouts (18-26)**: Independent young adults; run their own program. Peak award: Baden-Powell Scout Award.
+*   **Joey Scouts ({{ site.data.sections | where: "slug", "joeys" | map: "age_range" | first }})**: Meet weekly as a Unit; attend Kangaree. Peak award: Joey Scout Challenge Award.
+*   **Cub Scouts ({{ site.data.sections | where: "slug", "cubs" | map: "age_range" | first }})**: Meet as a Unit in Patrols; attend Cuboree. Peak award: Grey Wolf Award.
+*   **Scouts ({{ site.data.sections | where: "slug", "scouts" | map: "age_range" | first }})**: Meet as a Unit in Patrols; attend Jamboree. Peak award: Australian Scout Award.
+*   **Venturer Scouts ({{ site.data.sections | where: "slug", "venturers" | map: "age_range" | first }})**: Self-managed Units; attend Ventures and Moots. Peak award: King’s Scout Award.
+*   **Rover Scouts ({{ site.data.sections | where: "slug", "rovers" | map: "age_range" | first }})**: Independent young adults; run their own program. Peak award: Baden-Powell Scout Award.
 *   **Patrol**: A small team of 4-8 youth members who work together.
 *   **Unit Council**: The leadership group that plans the program for the Section.
 *   **Group Leader**: The volunteer manager of the entire Bundoora Scout Group.
 *   **Group Support Committee**: Parents who support Bundoora Scouts with property, finance, and gear.
 *   **Woggle**: The ring that holds the Scout scarf together.
-*   **Jamboree**: A massive gathering of Scouts (usually 11-15 year olds) from all over the country or world.
+*   **Jamboree**: A massive gathering of Scouts from all over the country or world.
 *   **Cuboree**: A state-wide camp specifically for Cub Scouts.
 *   **Kangaree**: A state-wide camp specifically for Joey Scouts.
 *   **Venture**: A camp for Venturer Scouts.

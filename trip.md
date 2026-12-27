@@ -28,7 +28,7 @@ image: /assets/images/about/expeditions.jpg
   </div>
 </header>
 
-<main class="flex-grow w-full max-w-7xl mx-auto px-4 md:px-12 py-12">
+<div class="flex-grow w-full max-w-7xl mx-auto px-4 md:px-12 py-12">
   <div class="w-full">
     
     <!-- Trips Listing -->
@@ -50,4 +50,4 @@ image: /assets/images/about/expeditions.jpg
     {% endif %}
 
   </div>
-</main>
+</div>

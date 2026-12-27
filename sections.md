@@ -9,7 +9,7 @@ image: /assets/images/hero-scouts.jpg
 
 ## Find your place in Scouting
 
-Each section is designed for a different stage of life, with the program growing alongside its members. Start with the age guide, then explore the section that feels right for you or your family.
+The age ranges overlap so young people can move up when they are ready. If two sections fit, [ask us which one to try](/contact). We can talk through the activities, meeting nights and timing of the move.
 
 ### Joey Scouts
 

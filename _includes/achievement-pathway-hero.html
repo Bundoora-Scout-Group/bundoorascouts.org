@@ -15,7 +15,7 @@
 
   <div class="site-container hero-content">
     <div class="hero-copy">
-      <span class="eyebrow eyebrow--section" style="--eyebrow-background: {{ accent }};">
+      <span class="eyebrow eyebrow--section" style="--eyebrow-background: {{ section.colour }}; --eyebrow-text: {{ section.accent_text | default: '#ffffff' }};">
         {{ section.name }}
       </span>
 

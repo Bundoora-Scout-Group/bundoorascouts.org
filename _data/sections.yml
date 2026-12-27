@@ -15,6 +15,7 @@
 - name: Joey Scouts
   shortname: Joeys
   slug: joeys
+  accent_text: "#100e4c"
   url: /sections/joeys
   age_range: "5 to 8"
   time: "Thursday – 6.00pm to 7.00pm"
@@ -38,6 +39,7 @@
 - name: Cub Scouts
   shortname: Cubs
   slug: cubs
+  accent_text: "#100e4c"
   url: /sections/cubs
   age_range: "8 to 11"
   time: "Monday – 7.00pm to 8.30pm"
@@ -60,8 +62,9 @@
 - name: Scouts
   shortname: Scouts
   slug: scouts
+  accent_text: "#100e4c"
   url: /sections/scouts
-  age_range: "11 to 15"
+  age_range: "11 to 14"
   time: "Wednesday – 7.00pm to 9.00pm"
   colour: "#2A9D8F"
   colour_dark: "#00A94F"
@@ -71,7 +74,7 @@
   material_icon: explore
   description: Taking charge of their own adventures, developing leadership skills, and tackling bigger challenges.
   tagline: Take charge of your own journey.
-  leader_tagline: Mentors for our 11 to 15 year old scouts.
+  leader_tagline: Mentors for our 11 to 14 year old scouts.
   active: true
   show_on_leaders: true
   sectionid: 3360101T1
@@ -83,7 +86,7 @@
   shortname: Venturers
   slug: venturers
   url: /sections/venturers
-  age_range: "15 to 18"
+  age_range: "14 to 18"
   time: "Enquire for details"
   colour: "#A6264C"
   colour_dark: "#A6264C"
@@ -93,7 +96,7 @@
   material_icon: hiking
   description: Self-directed program focused on personal growth, major expeditions, and vocational skills.
   tagline: Lead your own adventure.
-  leader_tagline: Advisors for our 15 to 18 year old pioneers.
+  leader_tagline: Advisors for our 14 to 18 year old pioneers.
   active: true
   show_on_leaders: false
   logo-light: /assets/images/logo-venturer-light.svg
@@ -104,7 +107,7 @@
   shortname: Rovers
   slug: rovers
   url: /sections/rovers
-  age_range: "18 to 26"
+  age_range: "18 to 25"
   time: "Thursday – 7.30pm to 9.30pm"
   colour: "#DC291E"
   colour_dark: "#DC291E"
@@ -114,7 +117,7 @@
   material_icon: directions_bike
   description: Service, adventure, and fellowship. Rovers give back to the community while pursuing their own goals.
   tagline: Service, adventure, fellowship.
-  leader_tagline: Supporting our 18 to 26 year old Rovers.
+  leader_tagline: Supporting our 18 to 25 year old Rovers.
   active: true
   show_on_leaders: true
   logo-light: /assets/images/logo-handfield-rovers.svg

@@ -12,7 +12,7 @@
         {% if gallery_images %}
           <div class="columns-2 gap-4 pb-12">
             {% for item in gallery_images %}
-              <div class="break-inside-avoid mb-4 rounded-2xl overflow-hidden shadow-ambient-md group hover:shadow-ambient-lg transition-all duration-300 transform-gpu opacity-0 intro-gallery-item">
+              <div class="break-inside-avoid mb-4 rounded-2xl overflow-hidden shadow-ambient-md group hover:shadow-ambient-lg transition-all duration-300 transform-gpu intro-gallery-item">
                 <img src="{{ item.image | relative_url }}" 
                      alt="{{ item.alt }}" 
                      width="600" height="800" loading="lazy" decoding="async"
@@ -21,30 +21,16 @@
             {% endfor %}
           </div>
           <script>
-            // Refresh ScrollTrigger when images load to prevent layout glitches
-            document.querySelectorAll('.columns-2 img').forEach(img => {
-              if (img.complete) {
-                if (window.ScrollTrigger) ScrollTrigger.refresh();
-              } else {
-                img.addEventListener('load', () => {
-                  if (window.ScrollTrigger) ScrollTrigger.refresh();
-                });
-              }
-            });
-
-            // Batch reveal for intro gallery
-            gsap.to('.intro-gallery-item', {
-              scrollTrigger: {
-                trigger: '.columns-2',
-                start: 'top 85%',
-                once: true
-              },
-              opacity: 1,
-              y: 0,
-              stagger: 0.1,
-              duration: 0.8,
-              ease: 'power2.out',
-              clearProps: 'y'
+            document.addEventListener('DOMContentLoaded', () => {
+              if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+              gsap.from('.intro-gallery-item', {
+                scrollTrigger: { trigger: '.columns-2', start: 'top 85%', once: true },
+                opacity: 0,
+                stagger: 0.1,
+                duration: 0.8,
+                ease: 'power2.out',
+                clearProps: 'opacity'
+              });
             });
           </script>
         {% else %}

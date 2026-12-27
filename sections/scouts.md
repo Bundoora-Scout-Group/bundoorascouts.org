@@ -2,9 +2,9 @@
 layout: section
 title: "Scouts"
 permalink: /sections/scouts
-description: "Taking charge of their own adventures, developing leadership skills, and tackling bigger challenges. For 11 to 15 year olds, Scouting is a constant round of adventure and discovery."
+description: "Taking charge of their own adventures, developing leadership skills, and tackling bigger challenges. For 11 to 14 year olds, Scouting is a constant round of adventure and discovery."
 tagline: "Take charge of your own journey."
-age_range: "11–15"
+age_range: "11–14"
 colour: "#2A9D8F"
 colour_dark: "#00A94F"
 icon: explore

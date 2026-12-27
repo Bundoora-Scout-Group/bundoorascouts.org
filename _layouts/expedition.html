@@ -19,7 +19,7 @@ Script type="application/json" is never executed by browsers — safe XSS bounda
   }
 </script>
 
-<main>
+<div>
 
   <header class="hero-shell bg-primary-container not-prose">
 
@@ -293,23 +293,4 @@ Script type="application/json" is never executed by browsers — safe XSS bounda
   </style>
   {% endif %}
 
-</main>
-
-<script>
-  (function () {
-    'use strict';
-
-    // ─── Content reveals ───────────────────────────────────────────────────────
-    window.addEventListener('load', function () {
-      if (typeof gsap === 'undefined') return;
-
-      const revealEls = document.querySelectorAll('[data-gsap="reveal"]');
-      if (revealEls.length > 0) {
-        gsap.from(revealEls, {
-          y: 30, opacity: 0, duration: 1, ease: 'power3.out',
-          stagger: 0.15, delay: 0.3
-        });
-      }
-    });
-  }());
-</script>
+</div>

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Joeys, Cubs, Scouts, Rovers & Youth Adventures
+title: Scouting in Bundoora for ages 5 to 25
 description: Discover Joey Scouts, Cub Scouts, Scouts, Venturers and Rovers at Bundoora Scout Group. Explore weekly activities, camping and how to join.
 image: "/uploads/hero/aerial.jpg"
 ---
@@ -63,7 +63,7 @@ image: "/uploads/hero/aerial.jpg"
         Latest from <br />
         <span class="text-on-tertiary-container">The Campfire.</span>
       </h2>
-      <a href="/the-campfire" class="btn btn-secondary flex-shrink-0">
+      <a href="/the-campfire/" class="btn btn-secondary flex-shrink-0">
         Read All Stories <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
       </a>
     </div>

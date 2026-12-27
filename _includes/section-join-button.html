@@ -5,12 +5,16 @@
   {% assign encoded_slug = include.section.slug | url_encode %}
   {% assign section_join_url = '/contact' | relative_url | append: '?section=' | append: encoded_slug %}
 {% endif %}
-<a href="{{ section_join_url | escape }}" class="btn {{ include.classes }}"{% if include.style %} style="{{ include.style }}"{% endif %}>
-  {{ include.label | escape }}
+<a href="{{ section_join_url | escape }}" class="btn {{ include.classes }}">
   {% if include.section.sectionid %}
+    Register for a trial
     <span class="material-symbols-outlined btn-icon" aria-hidden="true">open_in_new</span>
-    <span class="sr-only"> (Scouts Victoria application form)</span>
-  {% elsif include.show_arrow %}
-    <span class="material-symbols-outlined btn-icon" aria-hidden="true">arrow_forward</span>
+    <span class="sr-only"> ({{ include.section.name }} with Scouts Victoria)</span>
+  {% else %}
+    {% if include.section.slug == "adult" %}Ask about volunteering{% else %}Ask about joining{% endif %}
+    <span class="sr-only"> ({{ include.section.name }})</span>
+    {% if include.show_arrow %}
+      <span class="material-symbols-outlined btn-icon" aria-hidden="true">arrow_forward</span>
+    {% endif %}
   {% endif %}
 </a>

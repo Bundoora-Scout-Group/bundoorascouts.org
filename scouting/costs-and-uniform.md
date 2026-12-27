@@ -7,6 +7,10 @@ description: "Practical information about the Scout uniform, where to buy it, an
 image: /assets/images/scouting/costs-uniform.jpg
 ---
 
+## Membership fees
+
+Bundoora Scout Group membership costs **about $450 a year**, due in **March**. If you are joining partway through the year, [contact us](/contact) to check how much to pay.
+
 ## The Scout Uniform
 
 The basic uniform is a shirt and scarf (which is usually held together by a woggle). The shirt is available from [The Scout Shop](https://scoutshop.com.au) for approximately $37 to $52.
@@ -17,28 +21,16 @@ Bundoora Scouts may be able to help you with a secondhand uniform. The scarf is 
 
 {% include scouting-photo.html src="/assets/images/scouting/camping-costs.jpg" alt="A tent pitched beneath tall trees in a forest" caption="Activity fees help make memorable camps and outdoor adventures possible." position="center 52%" %}
 
-## What is the cost?
-
-The costs of Scouting varies between Groups and depends on the activities that you do.
-
-### State Fees
-
-You’ll generally pay an annual State fee which covers insurance and goes towards Scouts Victoria running costs.
-
-### Group Costs
-
-Plus, there’ll be a Group cost which is calculated and managed by Bundoora Scouts. Annual fees in Victoria range from $300 to $500+. This varies from Group to Group depending on local factors such as fundraising and hall maintenance.
-
-### Activity Costs
+## Activity costs
 
 There is also the cost of activities such as camps. These are kept as low as possible because we usually use our own campsites and Leaders are unpaid volunteers. Major events like Cuboree and Jamboree cost more, but Bundoora Scouts works together to lower the individual cost through fundraising.
 
-### Financial Support
+## Financial support
 
 > [!IMPORTANT]
 > Financial issues should not be a barrier to any child being a Scout. If you have any concerns, please speak with our Group Leader to discuss payment options.
 
 > [!NOTE]
-> The information and images on these pages are republished from Scouts Victoria’s [Parent and Caregiver Guide](http://www.scoutsvictoria.com.au/parent-guide) with permission.
+> Uniform and activity information and images are republished from Scouts Victoria’s [Parent and Caregiver Guide](http://www.scoutsvictoria.com.au/parent-guide) with permission.
 
 {% include scouting-page-nav.html %}

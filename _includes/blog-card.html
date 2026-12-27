@@ -15,7 +15,7 @@
     {% if p.categories.size > 0 %}
     <div class="absolute top-4 left-4 flex flex-wrap gap-2">
       {% for category in p.categories %}
-      <a href="/the-campfire/section/{{ category | slugify }}" class="btn btn-pill min-h-0 bg-secondary/90 text-white shadow-sm hover:bg-primary">
+      <a href="/the-campfire/section/{{ category | slugify }}/" class="btn btn-pill min-h-0 bg-secondary/90 text-white shadow-sm hover:bg-primary">
         {{ category }}
       </a>
       {% endfor %}
