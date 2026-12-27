@@ -7,9 +7,9 @@
 {% endif %}
 <a href="{{ section_join_url | escape }}" class="btn {{ include.classes }}">
   {% if include.section.sectionid %}
-    Register for a trial
+    {{ include.label | escape }}
     <span class="material-symbols-outlined btn-icon" aria-hidden="true">open_in_new</span>
-    <span class="sr-only"> ({{ include.section.name }} with Scouts Victoria)</span>
+    <span class="sr-only"> (Scouts Victoria application form)</span>
   {% else %}
     {% if include.section.slug == "adult" %}Ask about volunteering{% else %}Ask about joining{% endif %}
     <span class="sr-only"> ({{ include.section.name }})</span>

@@ -49,7 +49,8 @@ layout: default
       {% endif %}
 
       <div class="hero-actions">
-        {% include section-join-button.html section=section classes="btn-primary" show_arrow=true %}
+        {% assign join_text = 'Join ' | append: page.title %}
+        {% include section-join-button.html section=section label=join_text classes="btn-primary" show_arrow=true %}
         <a href="#explore" class="btn btn-ghost">
           Learn More
         </a>
