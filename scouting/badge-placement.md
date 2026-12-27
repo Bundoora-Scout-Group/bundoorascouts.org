@@ -4,97 +4,49 @@ title: "Badge Placement"
 permalink: /scouting/badge-placement
 badge: "The Uniform"
 badge_debug: true
-description: "A guide to where badges should be placed on the Scout uniform, representing your journey, identity, and involvement in the movement."
+description: "Find where to sew badges on Joey, Cub, Scout, Venturer, Rover and adult uniforms. Explore the front and both sleeves in 3D."
 image: /assets/images/scouting/badge-placement.jpg
 ---
 
-The Scout uniform is a source of pride for members, displaying their achievements, their local community, and their participation in major events. This guide helps ensure badges are placed correctly according to Scouts Victoria standards.
-
 {% include uniform-badge-viewer.html %}
 
-<section class="py-4 not-prose" data-gsap="reveal">
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-    <!-- Front -->
-    <div class="bg-surface-container-low p-8 rounded-3xl border border-outline-variant/30 relative overflow-hidden group">
-      <div class="absolute -right-8 -top-8 w-24 h-24 bg-tertiary/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
-      <div class="w-12 h-12 rounded-2xl bg-tertiary flex items-center justify-center mb-6 shadow-ambient-md">
-        <span class="material-symbols-outlined text-white filled" aria-hidden="true">person</span>
-      </div>
-      <h3 class="text-2xl font-black text-primary mb-4 tracking-tight">Front</h3>
-      <p class="text-sm font-bold text-secondary uppercase tracking-widest mb-4">My Involvement</p>
-      <ul class="space-y-3 text-on-surface-variant">
-        <li class="flex gap-3 items-start"><span class="text-primary font-bold">•</span> World Scout Badge & Australian Flag</li>
-        <li class="flex gap-3 items-start"><span class="text-primary font-bold">•</span> Messengers of Peace Ring</li>
-        <li class="flex gap-3 items-start"><span class="text-primary font-bold">•</span> Years of Service & Milestone badges</li>
-        <li class="flex gap-3 items-start"><span class="text-primary font-bold">•</span> Unit Leader badge (on pocket flap)</li>
-      </ul>
-    </div>
+## Youth uniforms
 
-    <!-- Left Sleeve -->
-    <div class="bg-surface-container-low p-8 rounded-3xl border border-outline-variant/30 relative overflow-hidden group">
-      <div class="absolute -right-8 -top-8 w-24 h-24 bg-secondary/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
-      <div class="w-12 h-12 rounded-2xl bg-secondary flex items-center justify-center mb-6 shadow-ambient-md">
-        <span class="material-symbols-outlined text-white filled" aria-hidden="true">explore</span>
-      </div>
-      <h3 class="text-2xl font-black text-primary mb-4 tracking-tight">Left Sleeve</h3>
-      <p class="text-sm font-bold text-secondary uppercase tracking-widest mb-4">My Journey</p>
-      <ul class="space-y-3 text-on-surface-variant">
-        <li class="flex gap-3 items-start"><span class="text-primary font-bold">•</span> Peak Awards (earned in current/previous sections)</li>
-        <li class="flex gap-3 items-start"><span class="text-primary font-bold">•</span> Special Interest Area badges</li>
-        <li class="flex gap-3 items-start"><span class="text-primary font-bold">•</span> Outdoor Adventure Skills (top 9 stages only)</li>
-        <li class="flex gap-3 items-start"><span class="text-primary font-bold">•</span> Rover Knot (for Rover Scouts)</li>
-      </ul>
-    </div>
+### Front
 
-    <!-- Right Sleeve -->
-    <div class="bg-surface-container-low p-8 rounded-3xl border border-outline-variant/30 relative overflow-hidden group">
-      <div class="absolute -right-8 -top-8 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
-      <div class="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center mb-6 shadow-ambient-md">
-        <span class="material-symbols-outlined text-white filled" aria-hidden="true">location_on</span>
-      </div>
-      <h3 class="text-2xl font-black text-primary mb-4 tracking-tight">Right Sleeve</h3>
-      <p class="text-sm font-bold text-secondary uppercase tracking-widest mb-4">My Identity</p>
-      <ul class="space-y-3 text-on-surface-variant">
-        <li class="flex gap-3 items-start"><span class="text-primary font-bold">•</span> Name Tapes, District & Region badges</li>
-        <li class="flex gap-3 items-start"><span class="text-primary font-bold">•</span> <a href="https://scouts.com.au/blog/2019/05/29/scouts4sdgs/" alt="Scouts4SDGs">Scouts4SDGs</a> Initiatives</li>
-        <li class="flex gap-3 items-start"><span class="text-primary font-bold">•</span> Additional Awards (Camper, First Aid, SES)</li>
-        <li class="flex gap-3 items-start"><span class="text-primary font-bold">•</span> Introduction to Section badges</li>
-      </ul>
-    </div>
-  </div>
-</section>
+Sew the Australian flag and World Scout Badge above your left pocket. On a Joey polo, place them above the embroidered logo. Add one service number per section below the flag and World Scout Badge.
 
-## Detailed Placement
+If you're a Unit Leader, wear your tape on the pocket flap. Place your current Milestones on your right chest, with an approved event badge below.
 
-### The Front of the Uniform
+### Left sleeve
 
-The front of the uniform is the most viewed area and presents your immediate involvement in Scouting.
+Start with the Peak Awards you've earned. Add Special Interest Area badges from your current section, then arrange your Outdoor Adventure Skills badges in a three-by-three grid. Keep your highest stage in each skill when you move up. Rovers wear their Knot and Bar at the back of this sleeve.
 
-- **Australian Flag Badge**: Worn above the pocket on the left-hand side.
-- **World Scout Badge**: Worn alongside the Australian Flag badge.
-- **Event Badge**: Only one approved event badge (max 75mm x 75mm) may be worn at a time.
-- **Years of Service**: Worn below the World Scout and Flag badges.
+### Right sleeve
 
-### The Left Sleeve (My Journey)
+Sew your name tapes at the top, followed by District and Region badges. Leave space for World Scouting badges and additional awards such as First Aid. Wear your Introduction to Section badges just above the cuff.
 
-This sleeve recognizes your progress through the Achievement Pathways.
+[Scouts Victoria youth placement guide]({{ site.data.badge_placement.guides.youth }})
 
-- **Peak Awards**: You may wear all peak awards earned during your time in Scouting (e.g., Grey Wolf, Australian Scout Award) at the top of the sleeve.
-- **Outdoor Adventure Skills**: These form a 3x3 grid. Only the highest stage achieved in each of the nine activity areas should be worn.
-- **Special Interest Areas**: These may form a hexagon. You wear the badges for the projects you have completed in the current section.
+## Adult uniforms
 
-### The Right Sleeve (My Identity)
+### Front and shoulders
 
-This sleeve represents your local Scout group and your engagement with broader initiatives.
+Wear the Australian flag and World Scout Badge above your left pocket. Place Scout Wings and approved civil honours below them. Attach your name bar and I Can Sign badge to the pocket flap.
 
-- **Group/District/Region Tapes**: Worn at the top to show where you belong.
-- **[Scouts4SDGs](https://scouts.com.au/blog/2019/05/29/scouts4sdgs/)**: Badges for initiatives like [Earth Tribe](https://earthtribe.scout.org/) or Tide Turners.
-- **Additional Awards**: First Aid, Walkabout, and other special recognition badges.
+Wear overseas Scouting ribbons above the event badge on your right chest. With Branch Chief Commissioner approval, wear one leader designation on each shoulder.
+
+### Left sleeve
+
+Place eligible Peak Awards at the top. Wear World and Asia-Pacific awards above the row of Scouts Australia adult awards near the cuff. Check the adult standard for eligibility and order of precedence.
+
+### Right sleeve
+
+Place your name tapes above your District and Region badges. Sew qualification, skill and approved sponsoring authority badges below them. Wear the Adventurous Activities Guide badge just above the cuff.
+
+[Scouts Victoria adult placement guide]({{ site.data.badge_placement.guides.adult }}) &middot; [Scouts Australia uniform standards and charts](https://scouts.com.au/members/key-resources/)
 
 > [!TIP]
-> **OAS Badges:** Outdoor Adventure Skills stages follow a young person through their entire Scouting journey. When you move to a new section (e.g., Cubs to Scouts), you should move your highest OAS badges to your new uniform.
-
-> [!NOTE]
-> For more visual diagrams and specific measurements, please refer to the official [Scouts Victoria Uniform & Badge Placement guide](https://scoutsvictoria.com.au/age-sections-adults/uniform-and-badge-placement/).
+> Both youth and adult members can wear one approved special event badge at a time, up to 75 mm by 75 mm. Check the [approved dates for event badges]({{ site.data.badge_placement.guides.events }}) before sewing one on.
 
 {% include scouting-page-nav.html %}

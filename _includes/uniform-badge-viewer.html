@@ -1,4 +1,4 @@
-{% assign uniform_sections = site.data.sections | where_exp: "section", "section.slug == 'joeys' or section.slug == 'cubs' or section.slug == 'scouts' or section.slug == 'venturers' or section.slug == 'rovers'" %}
+{% assign uniform_sections = site.data.sections | where_exp: "section", "section.uniform_style" %}
 {% capture badge_icon_sia_all %}{% include icons/sia-all.svg %}{% endcapture %}
 {% capture badge_icon_oas_alpine %}{% include icons/oas-alpine.svg stage="OAS_STAGE" %}{% endcapture %}
 {% capture badge_icon_oas_boating %}{% include icons/oas-boating.svg stage="OAS_STAGE" %}{% endcapture %}
@@ -14,60 +14,52 @@
   {% assign uniform_debug_enabled = true %}
 {% endif %}
 
-<section class="uniform-viewer not-prose" data-uniform-viewer data-gsap="reveal" aria-labelledby="uniform-viewer-title">
-  <div class="uniform-viewer__intro">
-    <div>
-      <h2 id="uniform-viewer-title" class="section-title">Explore the uniform in 3D</h2>
-      <p class="section-description">
-        Switch sections and views, then hover over a badge for details. Tap a badge to keep them open.
-      </p>
+<section class="uniform-viewer not-prose" data-uniform-viewer aria-labelledby="uniform-viewer-title">
+  <h2 id="uniform-viewer-title" class="section-title mt-0">Explore the uniform</h2>
+  <p class="section-description">Choose a shirt, then select a badge on the model or in the list. Left and right are from the wearer's perspective.</p>
+  <div class="uniform-shell">
+    <div class="uniform-sections" role="group" aria-label="Uniform">
+      {% for section in uniform_sections %}
+      <button type="button" data-uniform-section="{{ section.slug }}" aria-pressed="{{ forloop.first }}" style="--section-colour: {{ section.colour }}">
+        {{ section.shortname }}
+      </button>
+      {% endfor %}
     </div>
-  </div>
-
-  <div class="uniform-viewer__shell">
-    <div class="uniform-viewer__stage">
-      <div class="uniform-viewer__status" data-uniform-status role="status">Loading 3D uniform viewer...</div>
-      <canvas data-uniform-canvas tabindex="0" aria-label="3D Scout uniform badge placement viewer. Use the arrow keys to inspect badges."></canvas>
-      <p class="sr-only">Hover over a badge for its name. On a keyboard, use the left and right arrow keys to move between badges and Escape to close the status.</p>
-      <div class="uniform-badge-status" data-uniform-badge-status aria-live="polite" hidden>
-        <span data-uniform-badge-status-text></span>
-        <a href="#" data-uniform-badge-link hidden>Learn more</a>
-        <button type="button" class="uniform-badge-status__close" data-uniform-badge-close aria-label="Close badge status">
-          <span class="material-symbols-outlined" aria-hidden="true">close</span>
-        </button>
-      </div>
-      <noscript>
-        <p class="uniform-viewer__noscript">The 3D viewer needs JavaScript. The written badge placement guide is available below.</p>
-      </noscript>
-    </div>
-
-    <div class="uniform-viewer__controls" aria-label="Uniform viewer controls">
-      <div class="uniform-control">
-        <p class="uniform-control__label">Section</p>
-        <div class="uniform-segmented" role="radiogroup" aria-label="Choose section">
-          {% for section in uniform_sections %}
-          <button type="button" class="uniform-chip{% if forloop.first %} is-active{% endif %}" data-uniform-section="{{ section.slug }}" role="radio" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" style="--chip-accent: {{ section.colour }};">
-            {{ section.shortname }}
-          </button>
+    <div class="uniform-workspace">
+      <div class="uniform-preview">
+        <div class="uniform-views" role="group" aria-label="View from the wearer's perspective">
+          {% for view in site.data.badge_placement.views %}
+          <button type="button" data-uniform-view="{{ view[0] }}" aria-pressed="{{ forloop.first }}">{{ view[1] }}</button>
           {% endfor %}
         </div>
-      </div>
-
-      <div class="uniform-control">
-        <p class="uniform-control__label">View</p>
-        <div class="uniform-segmented" role="radiogroup" aria-label="Choose uniform view">
-          {% for view_hash in site.data.badge_placement.views %}
-          {% assign view_id = view_hash[0] %}
-          {% assign view = view_hash[1] %}
-          <button type="button" class="uniform-chip{% if forloop.first %} is-active{% endif %}" data-uniform-view="{{ view_id }}" role="radio" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}">
-            {{ view.label }}
-          </button>
-          {% endfor %}
+        <div class="uniform-stage">
+          <div data-uniform-status role="status">Loading uniform...</div>
+          <canvas data-uniform-canvas tabindex="0" aria-label="3D uniform. Drag or use the arrow keys to rotate. Use plus and minus to zoom and Home to reset."></canvas>
+          <span class="uniform-tooltip" data-tooltip hidden></span>
+        </div>
+        <div class="uniform-tools">
+          <label><input type="checkbox" data-scarf> Scarf</label>
+          <span>Drag to rotate</span>
+          <div role="group" aria-label="Camera controls">
+            <button type="button" data-zoom="-1" aria-label="Zoom out">&minus;</button>
+            <button type="button" data-reset>Reset</button>
+            <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
+          </div>
         </div>
       </div>
-
+      <div class="uniform-guide">
+        <h3 data-guide-title></h3>
+        <div class="uniform-list" data-badge-list></div>
+        <div class="uniform-detail" aria-live="polite" aria-atomic="true">
+          <strong data-badge-title></strong>
+          <p data-badge-text></p>
+          <a data-badge-link hidden>Learn more &rarr;</a>
+        </div>
+      </div>
     </div>
   </div>
+  <p class="uniform-note">The shirts show examples, including optional awards. Some badges are illustrated. Check the <a data-official-guide href="{{ site.data.badge_placement.guides.youth }}">Scouts Victoria guide</a> before sewing.</p>
+  <noscript><style>.uniform-shell { display: none }</style><p>Use the written guide below when JavaScript is off.</p></noscript>
 
   <script type="application/json" data-uniform-config>
     {

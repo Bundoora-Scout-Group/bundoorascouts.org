@@ -21,6 +21,8 @@
   colour: "#F4A261"
   colour_dark: "#C16733"
   uniform_colour: "#C92A2F"
+  uniform_style: polo
+  uniform_pocket: false
   icon: child_care
   material_icon: child_care
   description: The first step in the Scouting journey. Focus on fun, friendship, and discovering the world around them.
@@ -42,6 +44,7 @@
   colour: "#E9C46A"
   colour_dark: "#FFCD00"
   uniform_colour: "#EFB72A"
+  uniform_style: polo
   icon: forest
   material_icon: forest
   description: Learning practical skills, working in small teams (Sixes), and exploring the great outdoors.
@@ -63,6 +66,7 @@
   colour: "#2A9D8F"
   colour_dark: "#00A94F"
   uniform_colour: "#276D60"
+  uniform_style: polo
   icon: explore
   material_icon: explore
   description: Taking charge of their own adventures, developing leadership skills, and tackling bigger challenges.
@@ -84,6 +88,7 @@
   colour: "#A6264C"
   colour_dark: "#A6264C"
   uniform_colour: "#781F36"
+  uniform_style: button
   icon: hiking
   material_icon: hiking
   description: Self-directed program focused on personal growth, major expeditions, and vocational skills.
@@ -104,6 +109,7 @@
   colour: "#DC291E"
   colour_dark: "#DC291E"
   uniform_colour: "#C92A2F"
+  uniform_style: button
   icon: directions_bike
   material_icon: directions_bike
   description: Service, adventure, and fellowship. Rovers give back to the community while pursuing their own goals.
@@ -122,6 +128,8 @@
   age_range: "18+"
   time: "Enquire for details"
   colour: "#3f5e94"
+  uniform_colour: "#202C49"
+  uniform_style: button
   colour_dark: "#100e4c"
   icon: volunteer_activism
   material_icon: volunteer_activism

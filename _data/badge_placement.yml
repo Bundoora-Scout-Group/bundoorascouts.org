@@ -1,441 +1,177 @@
+# Sources: Scouts Australia Youth Uniform Standards pp. 18, 32, 42
+# and Adult Uniform Standard v1.5 pp. 30-34. Coordinates are illustrative
+# pattern units, measured across and down each panel, not sewing measurements.
 views:
+  front: Front
+  left_sleeve: Left sleeve
+  right_sleeve: Right sleeve
+
+guides:
+  youth: https://scoutsvictoria.com.au/age-sections-adults/uniform-and-badge-placement/
+  adult: https://scoutsvictoria.com.au/age-sections-adults/uniform-and-badge-placement/adult-uniform-badge-placement/
+  events: https://scoutsvictoria.com.au/age-sections-adults/uniform-and-badge-placement/special-event-badges/
+  program: https://scoutsvictoria.com.au/age-sections-adults/our-program/your-scouting-journey/achievement-pathways/program-essentials-overview/
+
+# Each entry is a selectable family. A patch with "from" carries forward
+# from that youth section. Adult families opt in separately.
+panels:
   front:
-    label: Front
-    description: Front panels and scarf - My Involvement
+    - label: Flag and World Scout Badge
+      pocketless: "On the Joey polo, place the Australian flag and World Scout Badge above the embroidered logo on your left chest, with the flag nearest the buttons."
+      text: "Above your left pocket, put the Australian flag nearest the buttons and the World Scout Badge towards the sleeve. The Messengers of Peace ring fits around the World Scout Badge if earned."
+      patches:
+        - { id: flag, name: Australian flag, art: australian-flag.png, x: 9, y: 14.5, w: 5.55, h: 4 }
+        - { id: world, name: World Scout Badge, art: /assets/images/scout-emblem.svg, x: 14.7, y: 14.5, w: 4.6, h: 4.6 }
+    - label: Years of Service
+      pocketless: "Wear your Joey service number below the flag and World Scout Badge, above the embroidered logo."
+      audience: youth
+      text: "Line up one number per section between the flag and the pocket flap. Each number shows years in that section."
+      patches:
+        - { id: joey-years, from: joeys, x: 7.2, y: 18.45, w: 1.85, h: 1.85, number: 3, fill: "#bc582b" }
+        - { id: cub-years, from: cubs, x: 9.35, y: 18.45, w: 1.85, h: 1.85, number: 3, fill: "#eab32b" }
+        - { id: scout-years, from: scouts, x: 11.5, y: 18.45, w: 1.85, h: 1.85, number: 4, fill: "#22894a" }
+        - { id: venturer-years, from: venturers, x: 13.65, y: 18.45, w: 1.85, h: 1.85, number: 4, fill: "#95233c" }
+        - { id: rover-years, from: rovers, x: 15.8, y: 18.45, w: 1.85, h: 1.85, number: 5, fill: "#d4312a" }
+    - label: Unit Leader tape
+      needs_pocket: true
+      audience: youth
+      text: "If appointed as Unit Leader, wear the tape on the top flap of your left pocket, above the button."
+      patches:
+        - { id: leader, tape: UNIT LEADER, x: 11.55, y: 22, w: 8.6, h: 1.6, depth: 1 }
+    - label: Milestones
+      audience: youth
+      text: "Wear the Milestones earned in your current section on your right chest, level with or just below the flag."
+      link: milestones
+      patches:
+        - { id: milestone-1, name: Milestone 1, art: /assets/images/sections/milestone-1-SECTION.svg, x: -15.95, y: 16.6, w: 4.1, h: 4.1 }
+        - { id: milestone-2, name: Milestone 2, art: /assets/images/sections/milestone-2-SECTION.svg, x: -11.5, y: 16.6, w: 4.1, h: 4.1 }
+        - { id: milestone-3, name: Milestone 3, art: /assets/images/sections/milestone-3-SECTION.svg, x: -7.05, y: 16.6, w: 4.1, h: 4.1 }
+    - label: Leader designations
+      audience: adult
+      text: "Where approved by the Branch Chief Commissioner, wear one designation on each shoulder for your appointment. A Scout Leader is shown."
+      patches:
+        - { id: designation-right, art: /assets/images/sections/scouts-badge.svg, shoulder: true, x: -16, y: 0, w: 4.7, h: 4.7, roll: 90 }
+        - { id: designation-left, art: /assets/images/sections/scouts-badge.svg, shoulder: true, x: 16, y: 0, w: 4.7, h: 4.7, roll: -90 }
+    - label: Scout Wings and civil honours
+      audience: adult
+      text: "Scout Wings sit below the flag and World Scout Badge. Approved civil honours ribbons go directly above the left pocket. Remove the corresponding ribbon when wearing a medal."
+      patches:
+        - { id: wings, name: Scout Wings, x: 11.55, y: 17.55, w: 7.4, h: 1.65 }
+        - { id: civil, name: Approved civil honours, ribbons: 3, x: 11.55, y: 19.3, w: 10.6, h: 1.15 }
+    - label: Name bar and I Can Sign
+      audience: adult
+      text: "Wear your name bar on the left pocket flap. The I Can Sign badge also goes on the flap, towards the buttons. Other language badges go on your right sleeve."
+      patches:
+        - { id: name, name: Name bar, tape: ALEX  |  LEADER, fill: "#fff8e9", ink: "#172441", x: 13.7, y: 22, w: 6.9, h: 1.85, depth: 1 }
+        - { id: sign, name: I Can Sign, tape: I CAN SIGN, fill: "#171925", ink: "#ffffff", x: 7.8, y: 22, w: 4.05, h: 1.6, depth: 1 }
+    - label: Overseas Scouting ribbons
+      audience: adult
+      text: "Wear approved overseas Scouting ribbons on your right chest, above the event badge and level with the honours ribbons on your left."
+      patches:
+        - { id: overseas, ribbons: 2, x: -11.55, y: 19.3, w: 7.3, h: 1.15 }
+    - label: Special event badge
+      text: "Wear one approved event badge on your right chest, opposite the pocket. The maximum size is 75 mm by 75 mm. Check the approved wear dates."
+      link: events
+      patches:
+        - { id: event, x: -11.55, y: 24.7, w: 7.4, h: 7.4 }
+    - label: Scouts Australia logo
+      pocketless: "The Joey polo has no pocket. The Scouts Australia logo is embroidered directly on your left chest."
+      text: "The embroidered logo on your left pocket is part of the shirt. Keep it clear when adding badges."
+      patches:
+        - { id: logo, art: australian-scout-logo.png, x: 11.55, y: 29.3, w: 6.9, h: 6.9, depth: .46, without_pocket: { y: 23.8, depth: .12 } }
+
   left_sleeve:
-    label: Left Sleeve
-    description: Left sleeve - My Journey
+    - label: Peak Awards
+      audience: youth
+      text: "Wear the Peak Awards you have earned near the shoulder. Keep awards from previous sections when you move up."
+      link: peak-award
+      patches:
+        - { id: joey-peak, name: Joey Scout Challenge Award, from: joeys, art: /assets/images/sections/peak-award-joeys.svg, x: -5.35, y: 8.65, w: 5.2, h: 5.2 }
+        - { id: cub-peak, name: Grey Wolf Award, from: cubs, art: /assets/images/sections/peak-award-cubs.svg, x: 0, y: 8.65, w: 5.2, h: 5.2 }
+        - { id: scout-peak, name: Australian Scout Award, from: scouts, art: /assets/images/sections/peak-award-scouts.svg, x: 5.35, y: 8.65, w: 5.2, h: 5.2 }
+        - { id: venturer-peak, name: Venturer Scout Peak Award, from: venturers, art: /assets/images/sections/peak-award-venturers.svg, x: -2.675, y: 5.85, w: 5.2, h: 5.2 }
+        - { id: rover-peak, name: Baden-Powell Scout Award, from: rovers, art: /assets/images/sections/peak-award-rovers.svg, x: 2.675, y: 5.85, w: 5.2, h: 5.2 }
+    - label: Special Interest Areas
+      audience: youth
+      text: "Place current-section project badges between Peak Awards and Outdoor Adventure Skills. The triangles can form a hexagon. You can repeat an area."
+      link: special-interests
+      patches:
+        - { id: sia, icon: sia-all, x: 0, y: 14.95, w: 8.2, h: 7.1 }
+    - label: Outdoor Adventure Skills
+      audience: youth
+      text: "Use a three-by-three grid above the cuff. Wear only your highest stage in each skill and move it to your next shirt when you change sections."
+      link: outdoor-skills
+      patches:
+        - { id: alpine, icon: oas-alpine, x: -5.3, y: 20.6, w: 5.1, h: 3.3 }
+        - { id: cycling, icon: oas-cycling, x: 0, y: 20.6, w: 5.1, h: 3.3 }
+        - { id: vertical, icon: oas-vertical, x: 5.3, y: 20.6, w: 5.1, h: 3.3 }
+        - { id: aquatics, icon: oas-aquatics, x: -5.3, y: 24.15, w: 5.1, h: 3.3 }
+        - { id: paddling, icon: oas-paddling, x: 0, y: 24.15, w: 5.1, h: 3.3 }
+        - { id: boating, icon: oas-boating, x: 5.3, y: 24.15, w: 5.1, h: 3.3 }
+        - { id: bushcraft, icon: oas-bushcraft, x: -5.3, y: 27.7, w: 5.1, h: 3.3 }
+        - { id: bushwalking, icon: oas-bushwalking, x: 0, y: 27.7, w: 5.1, h: 3.3 }
+        - { id: camping, icon: oas-camping, x: 5.3, y: 27.7, w: 5.1, h: 3.3 }
+    - label: Rover Scout Knot and Bar
+      audience: rovers
+      text: "Pin the five section ribbons at the back of your left sleeve near the shoulder, with red outermost. The gold bar is optional."
+      patches:
+        - { id: knot, x: 10.3, y: 9.7, w: 3.8, h: 11 }
+    - label: Recognised Peak Awards
+      audience: adult
+      text: "Wear eligible Peak Awards near the top of your left sleeve. Examples include the Queen's Scout and Baden-Powell Scout awards. Check the adult standard for other eligible awards."
+      patches:
+        - { id: queens, name: "Queen's Scout Award", art: /assets/images/sections/peak-award-venturers.svg, x: -3.5, y: 10.6, w: 6, h: 6 }
+        - { id: bp, name: Baden-Powell Scout Award, art: /assets/images/sections/peak-award-rovers.svg, x: 3.5, y: 10.6, w: 6, h: 6 }
+    - label: World and Asia-Pacific awards
+      audience: adult
+      text: "Place World Organization of the Scout Movement and Asia-Pacific Region awards in the row above Australian awards, in order of precedence. Wear only the highest APR Service Award."
+      patches:
+        - { id: international, ribbons: 4, x: 0, y: 23, w: 13.8, h: 2.25 }
+    - label: Scouts Australia adult awards
+      audience: adult
+      text: "Use the lowest row above the cuff, in order of precedence. Wear only your highest Adult Recognition Award and most recent Service Decoration."
+      patches:
+        - { id: recognition, ribbons: 5, x: 0, y: 27.4, w: 17, h: 2.25 }
+
   right_sleeve:
-    label: Right Sleeve
-    description: Right sleeve - My Identity
-
-information_links:
-  program_essentials: https://scoutsvictoria.com.au/age-sections-adults/our-program/your-scouting-journey/achievement-pathways/program-essentials-overview/
-  event_badges: https://scoutsvictoria.com.au/age-sections-adults/uniform-and-badge-placement/special-event-badges/
-
-placement_surfaces:
-  front:
-    pin_origin: [-0.444, 0.544, 3.394]
-    pin_direction: [0.144, -0.176, -0.974]
-    fallback_origin: [-0.012, 0.017, 0.472]
-    fallback_normal: [-0.144, 0.176, 0.974]
-    coordinate_scale: 1
-    width: 1
-    height: 1.25
-  left_sleeve:
-    pin_origin: [3.847, 0.921, 0.357]
-    pin_direction: [-0.955, -0.273, -0.116]
-    fallback_origin: [0.982, 0.103, 0.009]
-    fallback_normal: [0.955, 0.273, 0.116]
-    coordinate_scale: -1
-    width: 0.5
-    height: 0.8
-  right_sleeve:
-    pin_origin: [-3.8, 1.041, -0.249]
-    pin_direction: [0.95, -0.299, 0.086]
-    fallback_origin: [-0.949, 0.144, 0.01]
-    fallback_normal: [-0.95, 0.299, -0.086]
-    coordinate_scale: 1
-    width: 0.58
-    height: 0.8
-
-groups:
-  core_front:
-    label: Front
-    description: Front uniform badges for involvement and recognition.
-    badges:
-      - id: australian-flag
-        label: Australian Flag
-        anchor: front_flag
-        asset: /assets/images/badges/uniform/australian-flag.png
-        shape: rectangle
-        fill: "#ffffff"
-        stroke: "#1f3d7a"
-      - id: world-membership
-        label: World Scout Badge
-        anchor: front_world
-        asset: /assets/images/scout-emblem.svg
-        shape: circle
-        fill: "#5c3fa3"
-        stroke: "#ffffff"
-      - id: years-service-joeys
-        label: Joey Years of Service
-        short_label: 3
-        anchor: front_year_1
-        asset: /assets/images/badges/uniform/service-year.svg
-        only_sections: [joeys, cubs, scouts, venturers, rovers]
-        shape: square
-        fill: "#de8d28"
-        stroke: "#bb6228"
-      - id: years-service-cubs
-        label: Cubs Years of Service
-        short_label: 3
-        anchor: front_year_2
-        asset: /assets/images/badges/uniform/service-year.svg
-        only_sections: [cubs, scouts, venturers, rovers]
-        shape: square
-        fill: "#ffc62f"
-        stroke: "#fbaa19"
-      - id: years-service-scouts
-        label: Scouts Years of Service
-        short_label: 4
-        anchor: front_year_3
-        asset: /assets/images/badges/uniform/service-year.svg
-        only_sections: [scouts, venturers, rovers]
-        shape: square
-        fill: "#7ebc42"
-        stroke: "#2f9e49"
-      - id: years-service-venturers
-        label: Venturers Years of Service
-        short_label: 4
-        anchor: front_year_4
-        asset: /assets/images/badges/uniform/service-year.svg
-        only_sections: [venturers, rovers]
-        shape: square
-        fill: "#a42036"
-        stroke: "#79242f"
-      - id: years-service-rovers
-        label: Rovers Years of Service
-        short_label: 5
-        anchor: front_year_5
-        asset: /assets/images/badges/uniform/service-year.svg
-        only_sections: [rovers]
-        shape: square
-        fill: "#eb6952"
-        stroke: "#ed1d24"
-      - id: milestone-1
-        label: Milestone 1
-        anchor: front_milestone_1
-        section_asset: milestone-1
-        shape: circle
-        fill: "#ffffff"
-        stroke: "#100e4c"
-      - id: milestone-2
-        label: Milestone 2
-        anchor: front_milestone_2
-        section_asset: milestone-2
-        shape: circle
-        fill: "#ffffff"
-        stroke: "#100e4c"
-      - id: milestone-3
-        label: Milestone 3
-        anchor: front_milestone_3
-        section_asset: milestone-3
-        shape: circle
-        fill: "#ffffff"
-        stroke: "#100e4c"
-      - id: event-badge
-        label: Event Badge
-        short_label: EVENT
-        anchor: front_event
-        shape: square
-        fill: "#f6f0df"
-        stroke: "#a6264c"
-      - id: uniform-logo
-        label: Australian Scout Logo
-        anchor: front_pocket_logo
-        asset: /assets/images/badges/uniform/australian-scout-logo.png
-        shape: circle
-        fill: "#ffffff"
-        stroke: "#100e4c"
-
-  journey_sleeve:
-    label: Left Sleeve
-    description: Achievement Pathways badges on the left sleeve.
-    badges:
-      - id: peak-award-joeys
-        label: Joeys Peak Award
-        anchor: left_peak_joeys
-        asset: /assets/images/sections/peak-award-joeys.svg
-        only_sections: [joeys, cubs, scouts, venturers, rovers]
-        shape: circle
-        fill: "#ffffff"
-        stroke: "#100e4c"
-      - id: peak-award-cubs
-        label: Cubs Peak Award
-        anchor: left_peak_cubs
-        asset: /assets/images/sections/peak-award-cubs.svg
-        only_sections: [cubs, scouts, venturers, rovers]
-        shape: circle
-        fill: "#ffffff"
-        stroke: "#100e4c"
-      - id: peak-award-scouts
-        label: Scouts Peak Award
-        anchor: left_peak_scouts
-        asset: /assets/images/sections/peak-award-scouts.svg
-        only_sections: [scouts, venturers, rovers]
-        shape: circle
-        fill: "#ffffff"
-        stroke: "#100e4c"
-      - id: peak-award-venturers
-        label: Venturers Peak Award
-        anchor: left_peak_venturers
-        asset: /assets/images/sections/peak-award-venturers.svg
-        only_sections: [venturers, rovers]
-        shape: circle
-        fill: "#ffffff"
-        stroke: "#100e4c"
-      - id: peak-award-rovers
-        label: Rovers Peak Award
-        anchor: left_peak_rovers
-        asset: /assets/images/sections/peak-award-rovers.svg
-        only_sections: [rovers]
-        shape: circle
-        fill: "#ffffff"
-        stroke: "#100e4c"
-      - id: sia-cluster
-        label: Special Interest Areas
-        anchor: left_sia_cluster
-        icon: sia-all
-        icon_colour: section
-        shape: hex
-        fill: "#ffffff"
-        stroke: "#100e4c"
-      - id: oas-alpine
-        label: OAS Alpine
-        anchor: left_oas_1
-        icon: oas-alpine
-        icon_colour: "#006649"
-        shape: rectangle
-        fill: "#006649"
-        stroke: "#ffffff"
-      - id: oas-cycling
-        label: OAS Cycling
-        anchor: left_oas_2
-        icon: oas-cycling
-        icon_colour: "#006649"
-        shape: rectangle
-        fill: "#006649"
-        stroke: "#ffffff"
-      - id: oas-vertical
-        label: OAS Vertical
-        anchor: left_oas_3
-        icon: oas-vertical
-        icon_colour: "#006649"
-        shape: rectangle
-        fill: "#006649"
-        stroke: "#ffffff"
-      - id: oas-bushcraft
-        label: OAS Bushcraft
-        anchor: left_oas_4
-        icon: oas-bushcraft
-        icon_colour: "#006649"
-        shape: rectangle
-        fill: "#006649"
-        stroke: "#ffffff"
-      - id: oas-bushwalking
-        label: OAS Bushwalking
-        anchor: left_oas_5
-        icon: oas-bushwalking
-        icon_colour: "#006649"
-        shape: rectangle
-        fill: "#006649"
-        stroke: "#ffffff"
-      - id: oas-camping
-        label: OAS Camping
-        anchor: left_oas_6
-        icon: oas-camping
-        icon_colour: "#006649"
-        shape: rectangle
-        fill: "#006649"
-        stroke: "#ffffff"
-      - id: oas-aquatics
-        label: OAS Aquatics
-        anchor: left_oas_7
-        icon: oas-aquatics
-        icon_colour: "#006649"
-        shape: rectangle
-        fill: "#006649"
-        stroke: "#ffffff"
-      - id: oas-paddling
-        label: OAS Paddling
-        anchor: left_oas_8
-        icon: oas-paddling
-        icon_colour: "#006649"
-        shape: rectangle
-        fill: "#006649"
-        stroke: "#ffffff"
-      - id: oas-boating
-        label: OAS Boating
-        anchor: left_oas_9
-        icon: oas-boating
-        icon_colour: "#006649"
-        shape: rectangle
-        fill: "#006649"
-        stroke: "#ffffff"
-
-  identity_sleeve:
-    label: Right Sleeve
-    description: Community, section, and additional awards on the right sleeve.
-    badges:
-      - id: group-tape
-        label: Group Tape
-        short_label: BUNDOORA SCOUT GROUP
-        anchor: right_group_tape
-        shape: tape
-        fill: "#214b82"
-        stroke: "#d8e4f2"
-        text_colour: "#f5c84a"
-      - id: region-tape
-        label: Region Tape
-        short_label: PLENTY VALLEY REGION
-        anchor: right_region_tape
-        shape: tape
-        fill: "#214b82"
-        stroke: "#d8e4f2"
-        text_colour: "#f5c84a"
-      - id: banyule-district
-        label: Banyule District Badge
-        anchor: right_banyule_badge
-        asset: /assets/images/badges/uniform/banyule-district.png
-        shape: diamond
-        fill: "#d7e2ff"
-        stroke: "#3f5e94"
-      - id: sdg-earth-tribe
-        label: Scouts4SDGs
-        short_label: SDG
-        anchor: right_sdg_1
-        shape: circle
-        fill: "#37b6ff"
-        stroke: "#ffffff"
-      - id: sdg-scouts-world
-        label: Scouts4SDGs
-        short_label: SDG
-        anchor: right_sdg_2
-        shape: circle
-        fill: "#8bc34a"
-        stroke: "#ffffff"
-      - id: award-1
-        label: Award 1
-        short_label: Award
-        anchor: right_award_1
-        shape: rectangle
-        fill: "#ef4444"
-        stroke: "#ffffff"
-      - id: award-2
-        label: Award 2
-        short_label: Award
-        anchor: right_award_2
-        shape: rectangle
-        fill: "#f6f0df"
-        stroke: "#100e4c"
-      - id: award-3
-        label: Award 3
-        short_label: Award
-        anchor: right_award_3
-        shape: rectangle
-        fill: "#dbeafe"
-        stroke: "#1e6265"
-      - id: award-4
-        label: Award 4
-        short_label: Award
-        anchor: right_award_4
-        shape: rectangle
-        fill: "#fef3c7"
-        stroke: "#a16207"
-      - id: award-5
-        label: Award 5
-        short_label: Award
-        anchor: right_award_5
-        shape: rectangle
-        fill: "#fee2e2"
-        stroke: "#991b1b"
-      - id: award-6
-        label: Award 6
-        short_label: Award
-        anchor: right_award_6
-        shape: rectangle
-        fill: "#fee2e2"
-        stroke: "#991b1b"
-      - id: intro-joeys
-        label: Introduction to Joeys Section
-        short_label: J
-        anchor: right_intro_1
-        asset: /assets/images/sections/joeys-badge.svg
-        only_sections: [joeys, cubs, scouts, venturers, rovers]
-        shape: square
-        fill: "#ffffff"
-        stroke: "#f4a261"
-      - id: intro-cubs
-        label: Introduction to Cubs Section
-        short_label: C
-        anchor: right_intro_2
-        asset: /assets/images/sections/cubs-badge.svg
-        only_sections: [cubs, scouts, venturers, rovers]
-        shape: square
-        fill: "#ffffff"
-        stroke: "#e9c46a"
-      - id: intro-scouts
-        label: Introduction to Scouts Section
-        short_label: S
-        anchor: right_intro_3
-        asset: /assets/images/sections/scouts-badge.svg
-        only_sections: [scouts, venturers, rovers]
-        shape: square
-        fill: "#ffffff"
-        stroke: "#2a9d8f"
-      - id: intro-venturers
-        label: Introduction to Venturers Section
-        short_label: V
-        anchor: right_intro_4
-        asset: /assets/images/sections/venturers-badge.svg
-        only_sections: [venturers, rovers]
-        shape: square
-        fill: "#ffffff"
-        stroke: "#a6264c"
-      - id: intro-rovers
-        label: Introduction to Rovers Section
-        short_label: R
-        anchor: right_intro_5
-        asset: /assets/images/sections/rovers-badge.svg
-        only_sections: [rovers]
-        shape: square
-        fill: "#ffffff"
-        stroke: "#dc291e"
-
-anchors:
-  front_flag: { surface: front, x: 0.27, y: 0.404, w: 0.18, h: 0.11 }
-  front_world: { surface: front, x: 0.423, y: 0.403, w: 0.1, h: 0.1 }
-  front_year_1: { surface: front, x: 0.227, y: 0.32, w: 0.04, h: 0.04 }
-  front_year_2: { surface: front, x: 0.278, y: 0.32, w: 0.04, h: 0.04 }
-  front_year_3: { surface: front, x: 0.328, y: 0.32, w: 0.04, h: 0.04 }
-  front_year_4: { surface: front, x: 0.378, y: 0.32, w: 0.04, h: 0.04 }
-  front_year_5: { surface: front, x: 0.427, y: 0.32, w: 0.04, h: 0.04 }
-  front_pocket_logo: { surface: front, x: 0.361, y: 0.024, w: 0.18, h: 0.18 }
-  front_milestone_1: { surface: front, x: -0.402, y: 0.337, w: 0.11, h: 0.11 }
-  front_milestone_2: { surface: front, x: -0.287, y: 0.337, w: 0.11, h: 0.11 }
-  front_milestone_3: { surface: front, x: -0.168, y: 0.338, w: 0.11, h: 0.11 }
-  front_event: { surface: front, x: -0.246, y: 0.054, offset: 0.035, w: 0.22, h: 0.22 }
-
-  left_peak_joeys: { surface: left_sleeve, y: 0.318, z: 0.122, w: 0.11, h: 0.11 }
-  left_peak_cubs: { surface: left_sleeve, y: 0.318, z: 0.012, w: 0.11, h: 0.11 }
-  left_peak_scouts: { surface: left_sleeve, y: 0.318, z: -0.1, w: 0.11, h: 0.11 }
-  left_peak_venturers: { surface: left_sleeve, y: 0.374, z: 0.067, w: 0.11, h: 0.11 }
-  left_peak_rovers: { surface: left_sleeve, y: 0.374, z: -0.043, w: 0.11, h: 0.11 }
-  left_sia_cluster: { surface: left_sleeve, y: 0.172, z: 0.012, w: 0.18, h: 0.18 }
-  left_oas_1: { surface: left_sleeve, y: 0.065, z: 0.101, w: 0.08, h: 0.06 }
-  left_oas_2: { surface: left_sleeve, y: 0.065, z: 0.018, w: 0.08, h: 0.06 }
-  left_oas_3: { surface: left_sleeve, y: 0.065, z: -0.065, w: 0.08, h: 0.06 }
-  left_oas_4: { surface: left_sleeve, y: 0.026, z: 0.101, w: 0.08, h: 0.06 }
-  left_oas_5: { surface: left_sleeve, y: 0.026, z: 0.018, w: 0.08, h: 0.06 }
-  left_oas_6: { surface: left_sleeve, y: 0.026, z: -0.065, w: 0.08, h: 0.06 }
-  left_oas_7: { surface: left_sleeve, y: -0.014, z: 0.101, w: 0.08, h: 0.06 }
-  left_oas_8: { surface: left_sleeve, y: -0.014, z: 0.018, w: 0.08, h: 0.06 }
-  left_oas_9: { surface: left_sleeve, y: -0.014, z: -0.065, w: 0.08, h: 0.06 }
-
-  right_group_tape: { surface: right_sleeve, y: 0.356, z: 0.07, w: 0.3, h: 0.05 }
-  right_region_tape: { surface: right_sleeve, y: 0.3, z: 0.07, w: 0.3, h: 0.05 }
-  right_banyule_badge: { surface: right_sleeve, y: 0.19, z: 0.07, w: 0.15, h: 0.15 }
-  right_sdg_1: { surface: right_sleeve, y: 0.05, z: 0.011, w: 0.14, h: 0.14 }
-  right_sdg_2: { surface: right_sleeve, y: 0.05, z: 0.137, w: 0.14, h: 0.14 }
-  right_award_1: { surface: right_sleeve, y: -0.036, z: -0.019, w: 0.1, h: 0.08 }
-  right_award_2: { surface: right_sleeve, y: -0.036, z: 0.07, w: 0.1, h: 0.08 }
-  right_award_3: { surface: right_sleeve, y: -0.036, z: 0.158, w: 0.1, h: 0.08 }
-  right_award_4: { surface: right_sleeve, y: -0.081, z: -0.019, w: 0.1, h: 0.08 }
-  right_award_5: { surface: right_sleeve, y: -0.081, z: 0.07, w: 0.1, h: 0.08 }
-  right_award_6: { surface: right_sleeve, y: -0.081, z: 0.158, w: 0.1, h: 0.08 }
-  right_intro_1: { surface: right_sleeve, y: -0.132, z: -0.036, w: 0.05, h: 0.05 }
-  right_intro_2: { surface: right_sleeve, y: -0.132, z: 0.017, w: 0.05, h: 0.05 }
-  right_intro_3: { surface: right_sleeve, y: -0.132, z: 0.07, w: 0.05, h: 0.05 }
-  right_intro_4: { surface: right_sleeve, y: -0.132, z: 0.121, w: 0.05, h: 0.05 }
-  right_intro_5: { surface: right_sleeve, y: -0.132, z: 0.174, w: 0.05, h: 0.05 }
+    - label: Name tapes
+      text: "Start at the top of your right sleeve with your Group tape. Other formation tapes sit directly below it."
+      patches:
+        - { id: group, tape: BUNDOORA SCOUT GROUP, x: 0, y: 4.5, w: 13.7, h: 1.85 }
+        - { id: region, tape: PLENTY VALLEY REGION, x: 0, y: 6.75, w: 13.7, h: 1.85 }
+    - label: District and Region badges
+      text: "Place your District and Region badges below the tapes. The Banyule District badge is shown here."
+      patches:
+        - { id: banyule, name: Banyule District, art: banyule-district.png, x: 0, y: 10.95, w: 6, h: 6 }
+    - label: World Scouting
+      audience: youth
+      text: "Place earned World Scouting badges such as Earth Tribe below your District and Region badges."
+      patches:
+        - { id: earth, name: Earth Tribe, x: 0, y: 17.6, w: 6.3, h: 6.3 }
+    - label: Additional awards
+      audience: youth
+      text: "Use the space below World Scouting badges for other awards such as First Aid and Camper. Leave room for your section badges above the cuff."
+      patches:
+        - { id: aid, name: First Aid, x: -2.9, y: 23.3, w: 5.4, h: 3.8 }
+        - { id: camper, name: Camper, x: 2.9, y: 23.3, w: 5.4, h: 3.8 }
+    - label: Introduction to Section
+      audience: youth
+      text: "Wear the Introduction to Section badges you have earned in a row just above the cuff. Keep them as you move through sections."
+      link: program
+      patches:
+        - { id: intro-joeys, from: joeys, art: /assets/images/sections/joeys-badge.svg, x: -6, y: 28, w: 2.85, h: 2.85 }
+        - { id: intro-cubs, from: cubs, art: /assets/images/sections/cubs-badge.svg, x: -3, y: 28, w: 2.85, h: 2.85 }
+        - { id: intro-scouts, from: scouts, art: /assets/images/sections/scouts-badge.svg, x: 0, y: 28, w: 2.85, h: 2.85 }
+        - { id: intro-venturers, from: venturers, art: /assets/images/sections/venturers-badge.svg, x: 3, y: 28, w: 2.85, h: 2.85 }
+        - { id: intro-rovers, from: rovers, art: /assets/images/sections/rovers-badge.svg, x: 6, y: 28, w: 2.85, h: 2.85 }
+    - label: Qualifications and skills
+      audience: adult
+      text: "Use the space below District and Region badges for qualifications such as First Aid and language badges, or approved sponsoring authority badges. I Can Sign goes on the pocket flap."
+      patches:
+        - { id: aid, name: First Aid, x: -3.2, y: 18.9, w: 5.4, h: 3.8 }
+        - { id: language, name: Language badge, tape: FRENCH, x: 3.2, y: 18.9, w: 5.5, h: 2.2 }
+    - label: Adventurous Activities Guide
+      audience: adult
+      text: "If qualified, wear the Guide badge centred at the bottom of your right sleeve, above the cuff."
+      patches:
+        - { id: guide, tape: GUIDE, x: 0, y: 27.8, w: 9, h: 1.85 }
