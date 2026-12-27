@@ -105,11 +105,13 @@ image: /assets/images/about/contact-us.jpg
 
         <div class="flex flex-col gap-2">
           <label for="contact-comments" class="text-sm font-label font-semibold text-on-surface-variant uppercase tracking-wider">Message <span class="text-error">*</span></label>
-          <textarea id="contact-comments" name="comments" rows="5" required
+          <textarea id="contact-comments" name="comments" rows="5" required aria-describedby="enquiry-privacy"
                     placeholder="Tell us a bit about yourself..."
                     class="form-control resize-none"></textarea>
         </div>
         
+        {% include enquiry-privacy.html %}
+
         <!-- reCAPTCHA -->
         <script src="https://www.google.com/recaptcha/enterprise.js" async defer></script>
         <script>
@@ -191,7 +193,7 @@ image: /assets/images/about/contact-us.jpg
           Send Message <span class="material-symbols-outlined" aria-hidden="true">send</span>
         </button>
 
-        <div class="text-xs text-on-surface-variant opacity-50">
+        <div class="text-xs text-on-surface-variant">
           This site is protected by reCAPTCHA and the Google
           <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and
           <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.

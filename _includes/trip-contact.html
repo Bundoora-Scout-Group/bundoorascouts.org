@@ -76,10 +76,12 @@
         <label for="contact-comments"
           class="text-sm font-label font-semibold text-on-surface-variant uppercase tracking-wider">Message <span
             class="text-error">*</span></label>
-        <textarea id="contact-comments" name="comments" rows="4" required
+        <textarea id="contact-comments" name="comments" rows="4" required aria-describedby="enquiry-privacy"
           placeholder="Tell us about your interest in this trip..."
           class="bg-surface-container-high border border-outline-variant/20 rounded-lg px-4 py-3 text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-secondary/30 transition-all resize-none"></textarea>
       </div>
+
+      {% include enquiry-privacy.html %}
 
       <button type="submit" id="contact-submit"
         class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-container text-white px-8 py-4 rounded-lg font-headline font-bold text-base hover:scale-[1.02] transition-transform shadow-[0_10px_30px_rgba(16,14,76,0.2)] g-recaptcha"
@@ -87,7 +89,7 @@
         Send Inquiry <span class="material-symbols-outlined" aria-hidden="true">send</span>
       </button>
 
-      <div class="text-xs text-on-surface-variant opacity-50">
+      <div class="text-xs text-on-surface-variant">
         This site is protected by reCAPTCHA and the Google
         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and
         <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.
