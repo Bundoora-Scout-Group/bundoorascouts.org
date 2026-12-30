@@ -34,7 +34,7 @@ Information is only collected where it is reasonably necessary for the functions
 
 When you use our contact or expedition enquiry form, [Formspree](https://formspree.io/legal/privacy-policy/) processes your name, email address, message and any phone number or interests you provide. It forwards your enquiry to Bundoora Scout Group so we can respond. The forms also use Google reCAPTCHA to help prevent spam. [Google's privacy policy](https://policies.google.com/privacy) explains how Google handles information.
 
-Please leave medical information and identity documents out of enquiries. To contact us without using the forms, or to ask about an earlier enquiry, email [{{ site.email }}](mailto:{{ site.email }}).
+Please leave medical information and identity documents out of enquiries. To follow up on an earlier enquiry, use our [contact form](/contact).
 
 ## Use and Disclosure
 
