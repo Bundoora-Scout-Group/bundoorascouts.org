@@ -1,5 +1,10 @@
 # Sources: Scouts Australia Youth Uniform Standards pp. 18, 32, 42
-# and Adult Uniform Standard v1.5 pp. 30-34. Coordinates are illustrative
+# and Adult Uniform Standard v1.5 pp. 30-34.
+# Artwork from Scouts Australia (PDF page numbers, including covers):
+# https://scouts.com.au/wp-content/uploads/2022/04/Youth-Uniform-Standards-April-2022.pdf
+# pp. 22, 27, 29, 36, 48. Service numbers use the p. 48 design with an orange Joey border.
+# https://scouts.com.au/wp-content/uploads/2026/07/Adult-Uniform-Standard-V1.5-June-2025.pdf
+# pp. 13, 14, 16, 18, 19, 26. Coordinates are illustrative
 # pattern units, measured across and down each panel, not sewing measurements.
 views:
   front: Front
@@ -27,11 +32,11 @@ panels:
       audience: youth
       text: "Line up one number per section between the flag and the pocket flap. Each number shows years in that section."
       patches:
-        - { id: joey-years, from: joeys, x: 7.2, y: 18.45, w: 1.85, h: 1.85, number: 3, fill: "#bc582b" }
-        - { id: cub-years, from: cubs, x: 9.35, y: 18.45, w: 1.85, h: 1.85, number: 3, fill: "#eab32b" }
-        - { id: scout-years, from: scouts, x: 11.5, y: 18.45, w: 1.85, h: 1.85, number: 4, fill: "#22894a" }
-        - { id: venturer-years, from: venturers, x: 13.65, y: 18.45, w: 1.85, h: 1.85, number: 4, fill: "#95233c" }
-        - { id: rover-years, from: rovers, x: 15.8, y: 18.45, w: 1.85, h: 1.85, number: 5, fill: "#d4312a" }
+        - { id: joey-years, from: joeys, name: Joey Scouts - 1 year, number: 1, fill: "#de8228", x: 7.2, y: 18.45, w: 1.85, h: 1.85 }
+        - { id: cub-years, from: cubs, name: Cub Scouts - 2 years, number: 2, fill: "#ffc82f", x: 9.35, y: 18.45, w: 1.85, h: 1.85 }
+        - { id: scout-years, from: scouts, name: Scouts - 1 year, number: 1, fill: "#00a850", x: 11.5, y: 18.45, w: 1.85, h: 1.85 }
+        - { id: venturer-years, from: venturers, name: Venturer Scouts - 2 years, number: 2, fill: "#9f1c34", x: 13.65, y: 18.45, w: 1.85, h: 1.85 }
+        - { id: rover-years, from: rovers, name: Rover Scouts - 4 years, number: 4, fill: "#db2b27", x: 15.8, y: 18.45, w: 1.85, h: 1.85 }
     - label: Unit Leader tape
       needs_pocket: true
       audience: youth
@@ -56,14 +61,14 @@ panels:
       audience: adult
       text: "Scout Wings sit below the flag and World Scout Badge. Approved civil honours ribbons go directly above the left pocket. Remove the corresponding ribbon when wearing a medal."
       patches:
-        - { id: wings, name: Scout Wings, x: 11.55, y: 17.55, w: 7.4, h: 1.65 }
+        - { id: wings, name: Scout Wings, art: scout-wings.svg, x: 11.55, y: 17.55, w: 6.1, h: 1.83 }
         - { id: civil, name: Approved civil honours, ribbons: 3, x: 11.55, y: 19.3, w: 10.6, h: 1.15 }
     - label: Name bar and I Can Sign
       audience: adult
       text: "Wear your name bar on the left pocket flap. The I Can Sign badge also goes on the flap, towards the buttons. Other language badges go on your right sleeve."
       patches:
         - { id: name, name: Name bar, tape: ALEX  |  LEADER, fill: "#fff8e9", ink: "#172441", x: 13.7, y: 22, w: 6.9, h: 1.85, depth: 1 }
-        - { id: sign, name: I Can Sign, tape: I CAN SIGN, fill: "#171925", ink: "#ffffff", x: 7.8, y: 22, w: 4.05, h: 1.6, depth: 1 }
+        - { id: sign, name: I Can Sign, art: i-can-sign.png, x: 7.8, y: 22, w: 4.05, h: 1.33, depth: 1 }
     - label: Overseas Scouting ribbons
       audience: adult
       text: "Wear approved overseas Scouting ribbons on your right chest, above the event badge and level with the honours ribbons on your left."
@@ -115,7 +120,7 @@ panels:
       audience: rovers
       text: "Pin the five section ribbons at the back of your left sleeve near the shoulder, with red outermost. The gold bar is optional."
       patches:
-        - { id: knot, x: 10.3, y: 9.7, w: 3.8, h: 11 }
+        - { id: knot, name: Rover Scout Knot, art: rover-knot.svg, x: 10.3, y: 9.7, w: 4.6, h: 9.5 }
     - label: Recognised Peak Awards
       audience: adult
       text: "Wear eligible Peak Awards near the top of your left sleeve. Examples include the King's Scout Award and the Baden-Powell Scout Award. Check the adult standard for other eligible awards."
@@ -131,7 +136,11 @@ panels:
       audience: adult
       text: "Use the lowest row above the cuff, in order of precedence. Wear only your highest Adult Recognition Award and most recent Service Decoration."
       patches:
-        - { id: recognition, ribbons: 5, x: 0, y: 27.4, w: 17, h: 2.25 }
+        - { id: gilt-cross, name: Gilt Cross, art: gilt-cross.png, x: -6.8, y: 27.4, w: 3.3, h: 2.1 }
+        - { id: meritorious-conduct, name: Medal for Meritorious Conduct, art: meritorious-conduct.png, x: -3.4, y: 27.4, w: 3.3, h: 2.04 }
+        - { id: special-service, name: Special Service Award, art: special-service.png, x: 0, y: 27.4, w: 3.3, h: 1.95 }
+        - { id: rover-service, name: Rover Service Award, art: rover-service.png, x: 3.4, y: 27.4, w: 3.3, h: 2.05 }
+        - { id: service-decoration, name: Two-year Service Decoration, art: service-decoration-2.png, x: 6.8, y: 27.4, w: 3.3, h: 2.21 }
 
   right_sleeve:
     - label: Name tapes
@@ -147,13 +156,13 @@ panels:
       audience: youth
       text: "Place earned World Scouting badges such as Earth Tribe below your District and Region badges."
       patches:
-        - { id: earth, name: Earth Tribe, x: 0, y: 17.6, w: 6.3, h: 6.3 }
+        - { id: earth, name: Plastic Tide Turners Challenge, art: plastic-tide-turners.png, round: true, x: 0, y: 17.6, w: 6.3, h: 6.3 }
     - label: Additional awards
       audience: youth
       text: "Use the space below World Scouting badges for other awards such as First Aid and Camper. Leave room for your section badges above the cuff."
       patches:
-        - { id: aid, name: First Aid, x: -2.9, y: 23.3, w: 5.4, h: 3.8 }
-        - { id: camper, name: Camper, x: 2.9, y: 23.3, w: 5.4, h: 3.8 }
+        - { id: aid, name: First Aid, art: first-aid.svg, x: -2.9, y: 23.3, w: 5.4, h: 3.24 }
+        - { id: camper, name: Camper - 100 nights, art: camper-100.svg, x: 2.9, y: 23.3, w: 5.4, h: 3.24 }
     - label: Introduction to Section
       audience: youth
       text: "Wear the Introduction to Section badges you have earned in a row just above the cuff. Keep them as you move through sections."
@@ -168,8 +177,8 @@ panels:
       audience: adult
       text: "Use the space below District and Region badges for qualifications such as First Aid and language badges, or approved sponsoring authority badges. I Can Sign goes on the pocket flap."
       patches:
-        - { id: aid, name: First Aid, x: -3.2, y: 18.9, w: 5.4, h: 3.8 }
-        - { id: language, name: Language badge, tape: FRENCH, x: 3.2, y: 18.9, w: 5.5, h: 2.2 }
+        - { id: aid, name: First Aid, art: first-aid.svg, x: -3.2, y: 18.9, w: 5.4, h: 3.24 }
+        - { id: language, name: French language badge, art: french.svg, x: 3.2, y: 18.9, w: 5.4, h: 3.24 }
     - label: Adventurous Activities Guide
       audience: adult
       text: "If qualified, wear the Guide badge centred at the bottom of your right sleeve, above the cuff."

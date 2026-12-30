@@ -1,3 +1,20 @@
+let serviceYearTemplate;
+
+async function serviceYearImage(patch) {
+  serviceYearTemplate ??= fetch('/assets/images/badges/uniform/service-year.svg')
+    .then(response => {
+      if (!response.ok) throw new Error('Service badge template unavailable');
+      return response.text();
+    })
+    .then(source => new DOMParser().parseFromString(source, 'image/svg+xml').documentElement);
+
+  const svg = (await serviceYearTemplate).cloneNode(true);
+  svg.querySelector('#outer-rect').setAttribute('fill', patch.fill);
+  svg.querySelector('#inner-rect').setAttribute('fill', '#b0a783');
+  svg.querySelector('#text').textContent = patch.number;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+}
+
 // Each patch has one canvas shared by the guide thumbnail and the 3D texture.
 // Use the site's artwork where available and draw illustrative samples otherwise.
 export async function paintBadge(patch, section, config) {
@@ -6,7 +23,7 @@ export async function paintBadge(patch, section, config) {
   canvas.height = Math.round(canvas.width * patch.h / patch.w);
   const ctx = canvas.getContext('2d');
   const { width: w, height: h } = canvas;
-  if (patch.art || patch.icon) {
+  if (patch.art || patch.icon || patch.number) {
     const image = new Image();
     if (patch.icon) {
       const oas = config.oas[section.slug];
@@ -16,12 +33,18 @@ export async function paintBadge(patch, section, config) {
       const colour = patch.icon === 'sia-all' ? section.colour : config.oas.stages[stage];
       const svg = config.badgeIcons[patch.icon].replaceAll('currentColor', colour).replaceAll('OAS_STAGE', stage);
       image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    } else {
+    } else if (patch.art) {
       const path = patch.art.replace('SECTION', section.slug);
       image.src = path.startsWith('/') ? path : '/assets/images/badges/uniform/' + path;
     }
     try {
+      if (patch.number) image.src = await serviceYearImage(patch);
       await image.decode();
+      if (patch.round) {
+        ctx.beginPath();
+        ctx.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+        ctx.clip();
+      }
       ctx.drawImage(image, 0, 0, w, h);
       return canvas;
     } catch {
