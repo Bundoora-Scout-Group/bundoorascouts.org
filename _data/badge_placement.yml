@@ -89,7 +89,7 @@ panels:
         - { id: joey-peak, name: Joey Scout Challenge Award, from: joeys, art: /assets/images/sections/peak-award-joeys.svg, x: -5.35, y: 8.65, w: 5.2, h: 5.2 }
         - { id: cub-peak, name: Grey Wolf Award, from: cubs, art: /assets/images/sections/peak-award-cubs.svg, x: 0, y: 8.65, w: 5.2, h: 5.2 }
         - { id: scout-peak, name: Australian Scout Award, from: scouts, art: /assets/images/sections/peak-award-scouts.svg, x: 5.35, y: 8.65, w: 5.2, h: 5.2 }
-        - { id: venturer-peak, name: Venturer Scout Peak Award, from: venturers, art: /assets/images/sections/peak-award-venturers.svg, x: -2.675, y: 5.85, w: 5.2, h: 5.2 }
+        - { id: venturer-peak, name: "King's Scout Award", from: venturers, art: /assets/images/sections/peak-award-venturers.svg, x: -2.675, y: 5.85, w: 5.2, h: 5.2 }
         - { id: rover-peak, name: Baden-Powell Scout Award, from: rovers, art: /assets/images/sections/peak-award-rovers.svg, x: 2.675, y: 5.85, w: 5.2, h: 5.2 }
     - label: Special Interest Areas
       audience: youth
