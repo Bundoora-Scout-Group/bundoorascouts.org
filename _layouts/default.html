@@ -9,6 +9,9 @@
   <title>{{ page.title | strip_html | strip_newlines | escape_once }} – {{ site.title | strip_html | strip_newlines }}</title>
 
   {% seo title=false generator=false %}
+  {% if page.noindex %}
+  <meta name="robots" content="noindex" />
+  {% endif %}
 
   <!-- Favicons and App Icons -->
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">

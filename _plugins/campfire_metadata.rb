@@ -12,6 +12,8 @@ Jekyll::Hooks.register :site, :pre_render do |site|
 
     story = page.pager.posts.first
     if topic
+      data["noindex"] = true
+      data["sitemap"] = false
       tagged = !data.dig("pagination", "tag").to_s.empty?
       heading = tagged ? "Stories tagged #{topic}" : topic
       data["archive_heading"] = heading
