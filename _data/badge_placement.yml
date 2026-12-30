@@ -118,9 +118,9 @@ panels:
         - { id: knot, x: 10.3, y: 9.7, w: 3.8, h: 11 }
     - label: Recognised Peak Awards
       audience: adult
-      text: "Wear eligible Peak Awards near the top of your left sleeve. Examples include the Queen's Scout and Baden-Powell Scout awards. Check the adult standard for other eligible awards."
+      text: "Wear eligible Peak Awards near the top of your left sleeve. Examples include the King's Scout Award and the Baden-Powell Scout Award. Check the adult standard for other eligible awards."
       patches:
-        - { id: queens, name: "Queen's Scout Award", art: /assets/images/sections/peak-award-venturers.svg, x: -3.5, y: 10.6, w: 6, h: 6 }
+        - { id: kings, name: "King's Scout Award", art: /assets/images/sections/peak-award-venturers.svg, x: -3.5, y: 10.6, w: 6, h: 6 }
         - { id: bp, name: Baden-Powell Scout Award, art: /assets/images/sections/peak-award-rovers.svg, x: 3.5, y: 10.6, w: 6, h: 6 }
     - label: World and Asia-Pacific awards
       audience: adult
